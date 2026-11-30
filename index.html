@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=430,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#F9F8F4">
+<title>保证金余额</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<main class="page" id="p-home">
+
+  <section class="balance-card" aria-label="保证金余额">
+    <div class="card-head">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2.6" y="5.2" width="18.8" height="13.6" rx="3.4"
+                stroke="currentColor" stroke-width="1.9"/>
+          <path d="M2.6 9.9h18.8" stroke="currentColor" stroke-width="1.9"/>
+          <path d="M6.1 14.8h4.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="card-title">保证金余额</span>
+      <span class="account-id" id="accountId">Bot-id-03847</span>
+    </div>
+
+    <div class="amount">
+      <span id="balAmount">12480.50</span>
+      <span class="unit" id="balUnit">USDC</span>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" type="button">充值</button>
+      <button class="btn ghost" type="button">提现</button>
+    </div>
+  </section>
+
+  <section class="dash-card" aria-label="仪表盘">
+    <div class="dash-grid">
+      <div class="dash-cell">
+        <span class="dash-label">最大仓位占用率</span>
+        <span class="dash-value" id="dashPosition">62%</span>
+      </div>
+      <div class="dash-cell">
+        <span class="dash-label">未实现盈亏</span>
+        <span class="dash-value up" id="dashPnl">+248.35<em>usdc</em></span>
+      </div>
+      <div class="dash-cell">
+        <span class="dash-label">昨日收益</span>
+        <span class="dash-value up" id="dashYesterday">+86.20<em>usdc</em></span>
+      </div>
+      <div class="dash-cell">
+        <span class="dash-label">最大回撤</span>
+        <span class="dash-value down" id="dashDrawdown">−12.4%</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="blotter-card" aria-label="已平仓订单">
+    <div class="blotter-head">
+      <span class="blotter-title">Trade Log</span>
+      <span class="pair">BTC/USD-10x</span>
+    </div>
+    <ul class="blotter-list" id="tradeLog"></ul>
+  </section>
+
+  <section class="quote-card" aria-label="行情">
+    <div class="quote-band">
+      <div class="qb-col" data-k="btc">
+        <img class="qb-logo" src="logos/btc.svg" alt="">
+        <span class="qb-sym">BTC</span>
+        <span class="qb-px">98420.5</span>
+        <span class="qb-chg up">+0.42%</span>
+      </div>
+      <div class="qb-col" data-k="eth">
+        <img class="qb-logo" src="logos/eth.svg" alt="">
+        <span class="qb-sym">ETH</span>
+        <span class="qb-px">3412.80</span>
+        <span class="qb-chg down">−0.18%</span>
+      </div>
+      <div class="qb-col" data-k="xau">
+        <img class="qb-logo" src="logos/xau.png" alt="">
+        <span class="qb-sym">XAU</span>
+        <span class="qb-px">2684.30</span>
+        <span class="qb-chg up">+1.05%</span>
+      </div>
+      <div class="qb-col" data-k="ndx">
+        <img class="qb-logo" src="logos/ndx.svg" alt="">
+        <span class="qb-sym">NASDAQ</span>
+        <span class="qb-px">20184.60</span>
+        <span class="qb-chg down">−0.63%</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<main class="page" id="p-rank" hidden>
+  <header class="rk-head">
+    <div class="rk-island">
+      <h1 class="rk-title">盈利榜</h1>
+      <span class="rk-cap">TOP 5</span>
+    </div>
+  </header>
+
+  <section class="rk-podium" id="rkPodium" aria-label="前三名">
+  </section>
+
+  <section class="rk-board" id="rkBoard" aria-label="第 4 至 5 名">
+  </section>
+
+  
+
+    <section class="nw-card tr-card" aria-label="热门交易员">
+    <div class="tr-head">
+      <span class="tr-line"></span>
+      <span class="tr-src">AlphaRadar · 实盘开平仓信号</span>
+      <span class="tr-line"></span>
+    </div>
+    <div class="tr-raw" id="tr-raw">正在接入…</div>
+    <div class="tr-foot">链上热门交易员，与本平台无关联</div>
+  </section>
+
+</main>
+
+<main class="page" id="p-me" hidden>
+
+  <section class="me-card" aria-label="账号资料">
+    <div class="me-row"><span class="me-l">Bot ID</span><span class="me-v" id="accId">03847</span></div>
+    <div class="me-row"><span class="me-l">注册天数</span><span class="me-v" id="accDays">128</span></div>
+    <div class="me-row"><span class="me-l">绑定微信号</span><span class="me-v" id="accWechat">wxid_8f2k3b</span></div>
+    <div class="me-row"><span class="me-l">绑定手机号</span><span class="me-v me-phone" id="accPhone">138 0013 8000</span></div>
+    <div class="me-row"><span class="me-l">登录密码</span><span class="me-v me-pw" aria-label="密码已隐藏">********</span></div>
+  </section>
+
+  <section class="ref" aria-label="推荐好友">
+    <div class="bento">
+      <div class="bt bt-code">
+        <span class="bt-code-l">
+          <span class="bt-k bt-k-lg">我的邀请码</span>
+          <span class="bt-code-v" id="frCode">7319</span>
+        </span>
+        <span class="bt-vip" id="refVip">VIP 3</span>
+      </div>
+
+      <div class="bt bt-stat">
+        <span class="bt-k">返佣收益</span>
+        <span class="bt-stat-v gain" id="refEarn">+1286.40</span>
+      </div>
+
+      <button class="bt bt-stat bt-members" type="button" id="frMembers" aria-label="查看我的成员">
+        <span class="bt-k">我的成员</span>
+        <span class="bt-stat-v" id="refMembers">12</span>
+        <span class="bt-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.4 5.8 6.4 6.2-6.4 6.2"/></svg></span>
+      </button>
+
+      <button class="bt bt-link" type="button" id="frLink" aria-label="复制注册链接">
+        <span class="bt-k">注册链接</span>
+        <span class="bt-link-r">
+          <span class="bt-link-v" id="frLinkV">bagel.win/r/7319</span>
+          <span class="fr-ic fr-ic-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11.4" height="11.4" rx="2.6"/><path d="M6.4 15.2H5.2a2 2 0 0 1-2-2V5.2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1.2"/></svg></span>
+          <span class="fr-ic fr-ic-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 12.6 9.6 17.4 19.2 6.6"/></svg></span>
+        </span>
+      </button>
+    </div>
+  </section>
+</main>
+
+
+<nav class="tabbar" aria-label="主导航">
+  <span class="tab-pill" aria-hidden="true"></span>
+  <button class="tab active" type="button" data-i="0" aria-current="page" aria-label="主页">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 21v-7.6a1.2 1.2 0 0 0-1.2-1.2h-4a1.2 1.2 0 0 0-1.2 1.2V21"/><path d="M3.6 10.4a2.2 2.2 0 0 1 .8-1.7l6.6-5.4a2.2 2.2 0 0 1 2.8 0l6.6 5.4a2.2 2.2 0 0 1 .8 1.7V19a2.4 2.4 0 0 1-2.4 2.4H6a2.4 2.4 0 0 1-2.4-2.4z"/></svg>
+  </button>
+  <button class="tab" type="button" data-i="1" aria-label="榜单">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.1 2.9l3.9 6.6 3.9-6.6"/><circle cx="12" cy="15.3" r="5.5"/><circle cx="12" cy="15.3" r="1.9" fill="currentColor" stroke="none"/></svg>
+  </button>
+  <button class="tab" type="button" data-i="2" aria-label="个人中心">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="4.1"/><path d="M4.6 20.6a7.6 7.6 0 0 1 14.8 0"/></svg>
+  </button>
+</nav>
+<div class="dim" id="dim"></div>
+
+<div class="mem" id="memPage" hidden role="dialog" aria-modal="true" aria-label="我的成员">
+  <div class="mem-bar">
+    <button class="mem-back" type="button" id="memBack" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.8 5.2 7.9 12l6.9 6.8"/></svg>
+    </button>
+    <span class="mem-title">我的成员</span>
+    <span></span>
+  </div>
+
+  <div class="mem-body">
+    <div class="mem-sum" id="memSum">共 12 人 · 按返佣从高到低排列</div>
+    <div class="mem-card" id="memList"></div>
+  </div>
+</div>
+
+<div class="pay" id="payPage" hidden role="dialog" aria-modal="true" aria-label="充值提现">
+  <div class="pay-bar">
+    <button class="pay-back" type="button" id="payBack" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.8 5.2 7.9 12l6.9 6.8"/></svg>
+    </button>
+    <span class="pay-title" id="payTitle">保证金账户</span>
+    <span></span>
+  </div>
+
+  <div class="pay-body">
+    <div class="pay-seg">
+      <button class="pay-seg-b on" type="button" data-mode="deposit">充值</button>
+      <button class="pay-seg-b" type="button" data-mode="withdraw">提现</button>
+    </div>
+
+    <div class="pay-cap">选择网络</div>
+    <div class="pay-nets">
+      <button class="pay-net on" type="button" data-net="bsc">
+        <img class="pay-net-i" src="logos/bnb.svg" alt="BNB Chain" width="26" height="26">
+        <span class="pay-net-t"><span class="pay-net-n">BNB Chain</span><span class="pay-net-s">BEP20</span></span>
+        <span class="pay-net-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 12.4 9.6 17.2 19.2 6.4"/></svg></span>
+      </button>
+      <button class="pay-net" type="button" data-net="eth">
+        <img class="pay-net-i" src="logos/ethnet.svg" alt="Ethereum" width="26" height="26">
+        <span class="pay-net-t"><span class="pay-net-n">Ethereum</span><span class="pay-net-s">ERC20</span></span>
+        <span class="pay-net-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 12.4 9.6 17.2 19.2 6.4"/></svg></span>
+      </button>
+    </div>
+
+    <section class="pay-card" id="depCard">
+      <div class="pay-k">充值地址</div>
+      <div class="pay-addr" id="depAddr"></div>
+      <button class="pay-copy" type="button" id="depCopy">复制地址</button>
+      <div class="pay-tip">仅支持 <b id="depNetName">BNB Chain</b> 网络的 USDT，转错网络资产无法找回。到账需要该网络确认后才会显示。</div>
+    </section>
+
+    <section class="pay-card" id="wdCard" hidden>
+      <div class="pay-k">提现地址</div>
+      <input class="pay-input" id="wdAddr" type="text" placeholder="0x 开头的地址" autocomplete="off" spellcheck="false">
+
+      <div class="pay-k" style="margin-top:14px">提现金额</div>
+      <div class="pay-amt">
+        <input class="pay-input pay-amt-i" id="wdAmt" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off">
+        <span class="pay-amt-u">USDT</span>
+        <button class="pay-max" type="button" id="wdMax">全部</button>
+      </div>
+
+      <div class="pay-fee">可用 <b id="payAvail">12480.50</b> USDT · 手续费 <b id="wdFee">0.50</b> USDT · 到账 <b id="wdNet">0.00</b> USDT</div>
+
+      <button class="pay-submit off" type="button" id="wdSubmit">确认提现</button>
+    </section>
+  </div>
+</div>
+
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
