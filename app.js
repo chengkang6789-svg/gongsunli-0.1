@@ -437,9 +437,13 @@
       ul.innerHTML=(list||[]).map(t=>{
         const up=Number(t.pnl)>=0;
         return '<li class="blotter-row">'
-          +'<span class="b-time">'+esc(t.time)+'</span>'
-          +'<span class="b-dir '+(t.side==='long'?'long':'short')+'">'+(t.side==='long'?'开多':'开空')+'</span>'
-          +'<span class="b-px"><b>'+Number(t.open).toFixed(1)+'</b><i>→</i><b>'+Number(t.close).toFixed(1)+'</b></span>'
+          +'<div class="b-main">'
+            +'<div class="b-top">'
+              +'<span class="b-time">'+esc(t.time)+'</span>'
+              +'<span class="b-dir '+(t.side==='long'?'long':'short')+'">'+(t.side==='long'?'开多':'开空')+'</span>'
+            +'</div>'
+            +'<div class="b-px"><b>'+Number(t.open).toFixed(1)+'</b><i>→</i><b>'+Number(t.close).toFixed(1)+'</b></div>'
+          +'</div>'
           +'<span class="b-res '+(up?'up':'down')+'">'+(up?ICON_UP:ICON_DOWN)+signed(t.pnl,1)+'%</span>'
           +'</li>';
       }).join('');
