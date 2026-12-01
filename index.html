@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=430,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#F9F8F4">
 <title>保证金余额</title>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 
@@ -57,43 +57,37 @@
     </div>
   </section>
 
-  <section class="blotter-card" aria-label="交易记录">
-    <div class="blotter-head">
-      <span class="blotter-title">交易记录</span>
-      <span class="blotter-status">已平仓</span>
-      <span class="pair">BTC/USD-10x</span>
+  <section class="mkt-card" aria-label="行情">
+    <div class="mkt-table">
+      <div class="qb-row" data-k="btc">
+        <span class="qb-name"><img class="qb-logo" src="logos/btc.svg" alt=""><span class="qb-sym">BTC<span class="qb-cn">/比特币</span></span></span>
+        <span class="qb-val"><span class="qb-px">60722.00</span><i class="qb-cur">USD</i></span>
+        <span class="qb-chg up">+2.77%</span>
+      </div>
+      <div class="qb-row" data-k="eth">
+        <span class="qb-name"><img class="qb-logo" src="logos/eth.svg" alt=""><span class="qb-sym">ETH<span class="qb-cn">/以太坊</span></span></span>
+        <span class="qb-val"><span class="qb-px">1692.55</span><i class="qb-cur">USD</i></span>
+        <span class="qb-chg up">+3.16%</span>
+      </div>
+      <div class="qb-row" data-k="xau">
+        <span class="qb-name"><img class="qb-logo" src="logos/xau.png" alt=""><span class="qb-sym">XAU<span class="qb-cn">/黄金</span></span></span>
+        <span class="qb-val"><span class="qb-px">3609.78</span><i class="qb-cur">USD</i></span>
+        <span class="qb-chg down">−0.62%</span>
+      </div>
+      <div class="qb-row" data-k="ndx">
+        <span class="qb-name"><img class="qb-logo" src="logos/ndx.svg" alt=""><span class="qb-sym">NASDAQ<span class="qb-cn">/纳指</span></span></span>
+        <span class="qb-val"><span class="qb-px">27205.65</span><i class="qb-cur">USD</i></span>
+        <span class="qb-chg up">+0.52%</span>
+      </div>
     </div>
-    <ul class="blotter-list" id="tradeLog"></ul>
   </section>
 
-  <section class="quote-card" aria-label="行情">
-    <div class="quote-band">
-      <div class="qb-col" data-k="btc">
-        <img class="qb-logo" src="logos/btc.svg" alt="">
-        <span class="qb-sym">BTC</span>
-        <span class="qb-px">98420.5</span>
-        <span class="qb-chg up">+0.42%</span>
-      </div>
-      <div class="qb-col" data-k="eth">
-        <img class="qb-logo" src="logos/eth.svg" alt="">
-        <span class="qb-sym">ETH</span>
-        <span class="qb-px">3412.80</span>
-        <span class="qb-chg down">−0.18%</span>
-      </div>
-      <div class="qb-col" data-k="xau">
-        <img class="qb-logo" src="logos/xau.png" alt="">
-        <span class="qb-sym">XAU</span>
-        <span class="qb-px">2684.30</span>
-        <span class="qb-chg up">+1.05%</span>
-      </div>
-      <div class="qb-col" data-k="ndx">
-        <img class="qb-logo" src="logos/ndx.svg" alt="">
-        <span class="qb-sym">NASDAQ</span>
-        <span class="qb-px">20184.60</span>
-        <span class="qb-chg down">−0.63%</span>
-      </div>
-    </div>
+  <section class="pos-card" aria-label="交易记录">
+    <div class="pc-inner" id="tradeLog"></div>
+
   </section>
+
+
 
 </main>
 
@@ -130,9 +124,9 @@
   <section class="me-card" aria-label="账号资料">
     <div class="me-row"><span class="me-l">Bot ID</span><span class="me-v" id="accId">03847</span></div>
     <div class="me-row"><span class="me-l">注册天数</span><span class="me-v" id="accDays">128</span></div>
-    <div class="me-row"><span class="me-l">绑定微信号</span><span class="me-v" id="accWechat">wxid_8f2k3b</span></div>
-    <div class="me-row"><span class="me-l">绑定手机号</span><span class="me-v me-phone" id="accPhone">138 0013 8000</span></div>
-    <div class="me-row"><span class="me-l">登录密码</span><span class="me-v me-pw" aria-label="密码已隐藏">********</span></div>
+    <button class="me-row me-row-btn" type="button" id="rowWechat"><span class="me-l">绑定微信号</span><span class="me-v" id="accWechat">未绑定</span><span class="me-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.4 5.8 6.4 6.2-6.4 6.2"/></svg></span></button>
+    <button class="me-row me-row-btn" type="button" id="rowPhone"><span class="me-l">绑定手机号</span><span class="me-v me-phone" id="accPhone">未绑定</span><span class="me-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.4 5.8 6.4 6.2-6.4 6.2"/></svg></span></button>
+    <button class="me-row me-row-btn" type="button" id="rowPw"><span class="me-l">登录密码</span><span class="me-v me-pw">********</span><span class="me-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.4 5.8 6.4 6.2-6.4 6.2"/></svg></span></button>
   </section>
 
   <section class="ref" aria-label="推荐好友">
@@ -207,7 +201,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.8 5.2 7.9 12l6.9 6.8"/></svg>
     </button>
     <span class="pay-title" id="payTitle">保证金账户</span>
-    <span></span>
+    <button class="pay-bill" type="button" id="payBill">账单</button>
   </div>
 
   <div class="pay-body">
@@ -256,7 +250,38 @@
 </div>
 
 
-<script src="data.js"></script>
-<script src="app.js"></script>
+
+<div class="mem" id="editPage" hidden role="dialog" aria-modal="true" aria-label="修改资料">
+  <div class="mem-bar">
+    <button class="mem-back" type="button" id="editBack" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.8 5.2 7.9 12l6.9 6.8"/></svg></button>
+    <span class="mem-title" id="editTitle">修改资料</span>
+    <span></span>
+  </div>
+  <div class="mem-body">
+    <div class="mem-card" style="padding:16px">
+      <label class="pay-k" id="editLabel">手机号</label>
+      <input class="pay-input" id="editInput" type="text" autocomplete="off" style="margin-top:8px">
+      <div class="pay-tip" id="editDesc"></div>
+      <div class="tip" id="editTip" style="min-height:16px;font-size:11px;color:#E0483E;margin:8px 2px 0;line-height:1.45"></div>
+      <button class="pay-copy" id="editSave" type="button" style="margin-top:12px;width:100%">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="mem" id="billPage" hidden role="dialog" aria-modal="true" aria-label="账单">
+  <div class="mem-bar">
+    <button class="mem-back" type="button" id="billBack" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.8 5.2 7.9 12l6.9 6.8"/></svg></button>
+    <span class="mem-title">账单</span>
+    <span></span>
+  </div>
+  <div class="mem-body">
+    <div class="mem-sum" id="billSum">最近账单 · 充值 / 提现 / 余额变动</div>
+    <div class="mem-card" id="billList"></div>
+  </div>
+</div>
+
+<script src="data.js?v=5"></script>
+<script>window.APP_LIVE=window.APP_LIVE||{token:function(){return"";},logout:function(){},api:function(){return Promise.reject(new Error("静态演示版，未接入接口"));}};</script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

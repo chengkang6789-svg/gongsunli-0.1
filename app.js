@@ -253,12 +253,23 @@
       depCopy.textContent='已复制';
       setTimeout(()=>{ depCopy.textContent=raw; }, 1300);
     });
-    wdSubmit.addEventListener('click',()=>{
+    wdSubmit.addEventListener('click', async ()=>{
       buzz();
+      const addr=wdAddr.value.trim();
+      const amt=parseFloat(wdAmt.value)||0;
+      const fee=Number(netOf(payNet).fee)||0;
+      const net=Math.max(0, amt-fee);
+      if(addr.replace(/\s/g,'').length<20 || amt<=fee) return;
       const raw=wdSubmit.textContent;
-      wdSubmit.textContent='已提交，等待网络确认';
-      wdSubmit.classList.add('off');
-      setTimeout(()=>{ wdSubmit.textContent=raw; syncWithdraw(); }, 1800);
+      wdSubmit.disabled=true; wdSubmit.textContent='提交中…';
+      try{
+        await window.APP_LIVE.api('/api/withdraw',{method:'POST',body:JSON.stringify({address:addr,amount:amt,fee:fee,net:net})});
+        wdSubmit.textContent='已提交，等待后台审核';
+        setTimeout(()=>{ wdSubmit.textContent=raw; wdSubmit.disabled=false; syncWithdraw(); }, 2200);
+      }catch(e){
+        wdSubmit.textContent=(e.message||'提交失败');
+        setTimeout(()=>{ wdSubmit.textContent=raw; wdSubmit.disabled=false; }, 2000);
+      }
     });
     const payBack=document.getElementById('payBack');
     if(payBack) payBack.addEventListener('click', ()=>{ buzz(); closePay(); });
@@ -289,8 +300,8 @@
     const COLS=['btc','eth','xau','ndx'];
     const els={};
     COLS.forEach(k=>{
-      const c=document.querySelector('.qb-col[data-k="'+k+'"]');
-      if(c) els[k]={px:c.querySelector('.qb-px'), chg:c.querySelector('.qb-chg')};
+      const c=document.querySelector('.qb-row[data-k="'+k+'"]');
+      if(c) els[k]={px:c.querySelector('.qb-px'), chg:c.querySelector('.qb-chg'), val:c.querySelector('.qb-val')};
     });
     const last={};
     const fmt=v=>v.toFixed(2);
@@ -409,8 +420,8 @@
       setText('accountId','Bot-id-'+(a.id||''));
       setText('accId', a.id||'');
       setHTML('accDays', esc(a.days)+'<em>天</em>');
-      setText('accWechat', a.wechat||'');
-      setText('accPhone', a.phone||'');
+      setText('accWechat', a.wechat?a.wechat:'未绑定');
+      setText('accPhone', a.phone?a.phone:'未绑定');
     },
     dashboard(d){
       const x=d.dashboard||{};
@@ -433,24 +444,32 @@
       setText('payAvail', money((d.balance||{}).amount));
     },
     trades(list){
-      const ul=$('tradeLog'); if(!ul) return;
-      const t=(list||[])[0]; if(!t){ ul.innerHTML=''; return; }
-      const up=Number(t.pnl)>=0;
-      const long=t.side==='long';
-      ul.innerHTML =
-        '<li class="pos-item">'
-        +'<span class="pos-rail"><i class="'+(long?'up':'down')+'"></i></span>'
-        +'<div class="pos-body">'
-          +'<div class="pos-main">'
-            +'<span class="pos-dir '+(long?'long':'short')+'">'+(long?'开多':'开空')+'</span>'
-            +'<span class="pos-pnl '+(up?'up':'down')+'">'+signed(t.pnl,1)+'%</span>'
-          +'</div>'
-          +'<div class="pos-range">'
-            +'<b>'+Number(t.open).toFixed(1)+'</b><i>→</i><b>'+Number(t.close).toFixed(1)+'</b>'
-          +'</div>'
-          +'<div class="pos-meta">'+esc(t.time)+'<em>·</em>'+esc(t.size||'—')+'</div>'
+      const box=$('tradeLog'); if(!box) return;
+      const t=(list||[])[0];
+      if(!t){
+        box.innerHTML='<div class="pc-empty">还没有成交记录</div>';
+        return;
+      }
+      const up=Number(t.pnlAmount)>=0, long=t.side==='long';
+      const cell=(k,v,cls)=>'<div class="pc-cell"><span>'+k+'</span><b class="'+(cls||'')+'">'+v+'</b></div>';
+      const stamp=v=>esc(t.date? t.date+' '+v : v);
+      const amt=(up?'+':'−')+Math.abs(Number(t.pnlAmount)||0).toFixed(2);
+      box.innerHTML =
+        '<div class="pc-head">'
+          +'<span class="pc-sym">BTC/USD</span>'
+          +'<span class="pc-lev">10x</span>'
+          +'<span class="pc-tag '+(long?'long':'short')+'">'+(long?'开多':'开空')+'</span>'
+          +'<span class="pc-tag closed">已平仓</span>'
+          +'<span class="pc-cap">最新成交记录</span>'
         +'</div>'
-        +'</li>';
+        +'<div class="pc-grid">'
+          +cell('开仓均价', Number(t.open).toFixed(1))
+          +cell('平仓均价', Number(t.close).toFixed(1))
+          +cell('盈亏金额', amt, (up?'amt up':'amt down'))
+          +cell('仓位', esc(t.size||'—'))
+          +cell('下单时间', stamp(t.time))
+          +cell('平仓时间', stamp(t.closeTime||'—'))
+        +'</div>';
     },
     leaderboard(list){
       const pod=$('rkPodium'), board=$('rkBoard');
@@ -489,7 +508,7 @@
     quotes(d){
       const q=d.quotes||{};
       Object.keys(q).forEach(k=>{
-        const col=document.querySelector('.qb-col[data-k="'+k+'"]'); if(!col) return;
+        const col=document.querySelector('.qb-row[data-k="'+k+'"]'); if(!col) return;
         const px=col.querySelector('.qb-px'), chg=col.querySelector('.qb-chg');
         const o=q[k]||{};
         if(px && typeof o.price==='number') px.textContent=o.price.toFixed(2);
@@ -511,3 +530,104 @@
   window.APP_RENDER=render;
   render.apply(window.APP_DATA);
 })();
+
+  /* ==========================================================================
+   * 个人中心：资料修改二级页（手机号/微信号/密码，30 天一次）+ 账单页
+   * ========================================================================== */
+  (function(){
+    var $=function(id){ return document.getElementById(id); };
+    var dim=document.getElementById('dim');
+    var editPage=$('editPage'), billPage=$('billPage');
+    var payPage=document.getElementById('payPage');
+    if(!editPage) return;
+    function lock(v){ document.body.style.overflow=v?'hidden':''; }
+    function dimOn(){ if(dim) dim.classList.add('on'); }
+    function dimOff(){ if(dim) dim.classList.remove('on'); }
+    function fadeIn(el){ el.hidden=false; el.animate([{opacity:0},{opacity:1}],{duration:270,easing:'cubic-bezier(.25,.1,.25,1)'}); }
+    function fadeOut(el){
+      var a=el.animate([{opacity:1},{opacity:0}],{duration:200,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
+      var done=false, fin=function(){ if(done)return; done=true; el.hidden=true; try{a.cancel();}catch(e){} };
+      if(a.finished) a.finished.then(fin).catch(fin); setTimeout(fin,260);
+    }
+    var FIELD={
+      phone:{title:'绑定手机号',label:'手机号',ph:'请输入 11 位手机号',desc:'绑定后可用于接收通知；每 30 天可修改一次。'},
+      wechat:{title:'绑定微信号',label:'微信号',ph:'请输入微信号',desc:'每 30 天可修改一次。'},
+      password:{title:'修改登录密码',label:'新密码',ph:'至少 6 位',desc:'修改后请用新密码登录；每 30 天可修改一次。'}
+    };
+    var curField='phone';
+    function openEdit(field){
+      curField=field;
+      var cfg=FIELD[field]||FIELD.phone;
+      var a=(window.APP_DATA&&window.APP_DATA.account)||{};
+      $('editTitle').textContent=cfg.title;
+      $('editLabel').textContent=cfg.label;
+      var inp=$('editInput');
+      inp.placeholder=cfg.ph;
+      inp.type = field==='password'?'password':'text';
+      inp.inputMode = field==='phone'?'numeric':'text';
+      inp.maxLength = field==='phone'?11:30;
+      inp.value = field==='password' ? '' : (field==='phone'?(a.phone||''):(a.wechat||''));
+      $('editTip').textContent='';
+      $('editDesc').textContent=cfg.desc;
+      var save=$('editSave');
+      var last=(a.updates&&Number(a.updates[field]))||0, DAY=86400000, left=0;
+      if(last && Date.now()-last < 30*DAY) left=Math.max(1,Math.ceil((30*DAY-(Date.now()-last))/DAY));
+      if(left>0){ save.disabled=true; save.style.opacity=.5; save.textContent='还需 '+left+' 天可修改'; }
+      else { save.disabled=false; save.style.opacity=''; save.textContent='保存'; }
+      fadeIn(editPage); dimOn(); lock(true);
+    }
+    function closeEdit(){ fadeOut(editPage); if(!(payPage&&!payPage.hidden)){ dimOff(); lock(false); } }
+    $('editSave').onclick=async function(){
+      var val=$('editInput').value, tip=$('editTip'); tip.textContent=''; tip.style.color='#E0483E';
+      if(curField==='phone' && !/^1[3-9]\d{9}$/.test(val.replace(/\s/g,''))){ tip.textContent='请输入正确的 11 位手机号'; return; }
+      if(curField==='wechat' && !val.trim()){ tip.textContent='请输入微信号'; return; }
+      if(curField==='password' && val.length<6){ tip.textContent='密码至少 6 位'; return; }
+      var raw=this.textContent; this.disabled=true; this.textContent='保存中…';
+      try{
+        var d=await window.APP_LIVE.api('/api/profile/update',{method:'POST',body:JSON.stringify({field:curField,value:val})});
+        var u=(d&&d.user)||{};
+        var acc=window.APP_DATA.account=window.APP_DATA.account||{};
+        acc.phone=u.phone||''; acc.wechat=u.wechat||''; acc.updates=u.updates||acc.updates||{};
+        if(window.APP_RENDER) window.APP_RENDER.account(window.APP_DATA);
+        tip.style.color='#1E9E5A'; tip.textContent='已保存';
+        setTimeout(closeEdit,650);
+      }catch(e){ tip.style.color='#E0483E'; tip.textContent=e.message||'保存失败'; this.disabled=false; this.textContent=raw; }
+    };
+    $('editBack').onclick=closeEdit;
+
+    function openBill(){
+      var box=$('billList'); box.innerHTML='<div class="mem-row"><span class="mem-info"><span class="mem-date">加载中…</span></span></div>';
+      billPage.classList.remove('in');
+      fadeIn(billPage); dimOn(); lock(true);
+      window.APP_LIVE.api('/api/ledger').then(function(d){
+        var list=(d.ledger||[]);
+        $('billSum').textContent='余额 '+Number(d.balance||0).toFixed(2)+' USDC · 共 '+list.length+' 条';
+        if(!list.length){ box.innerHTML='<div class="mem-row"><span class="mem-info"><span class="mem-date">暂无账单</span></span></div>'; }
+        else {
+          var tn={deposit:'充值',withdraw:'提现',admin_adjust:'调整',init:'开户'};
+          box.innerHTML=list.map(function(e,i){
+            var up=Number(e.amount)>=0;
+            var name=e.note||tn[e.type]||'变动';
+            var dt=new Date(e.createdAt);
+            var ds=(dt.getMonth()+1)+'-'+dt.getDate()+' '+('0'+dt.getHours()).slice(-2)+':'+('0'+dt.getMinutes()).slice(-2);
+            var esc=function(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+            return '<div class="mem-row" style="--i:'+i+'"><span class="mem-info"><span class="mem-id">'+esc(name)+'</span><span class="mem-date">'+ds+'</span></span><span class="mem-amt" style="color:'+(up?'#1E9E5A':'#E0483E')+'">'+(up?'+':'−')+Math.abs(Number(e.amount)).toFixed(2)+'</span></div>';
+          }).join('');
+        }
+        void box.offsetHeight; billPage.classList.add('in');
+      }).catch(function(){ box.innerHTML='<div class="mem-row"><span class="mem-info"><span class="mem-date">加载失败</span></span></div>'; billPage.classList.add('in'); });
+    }
+    function closeBill(){ billPage.classList.remove('in'); fadeOut(billPage); if(!(payPage&&!payPage.hidden)){ dimOff(); lock(false); } }
+    var pb=$('payBill'); if(pb) pb.onclick=function(){ openBill(); };
+    var bb=$('billBack'); if(bb) bb.onclick=closeBill;
+
+    var rp=$('rowPhone'), rw=$('rowWechat'), rpw=$('rowPw');
+    if(rp) rp.onclick=function(){ openEdit('phone'); };
+    if(rw) rw.onclick=function(){ openEdit('wechat'); };
+    if(rpw) rpw.onclick=function(){ openEdit('password'); };
+    document.addEventListener('keydown',function(e){
+      if(e.key!=='Escape') return;
+      if(editPage && !editPage.hidden) closeEdit();
+      else if(billPage && !billPage.hidden) closeBill();
+    });
+  })();

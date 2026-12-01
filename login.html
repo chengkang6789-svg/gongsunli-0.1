@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=430,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#F9F8F4">
+<title>登录 · 公孙离</title>
+<style>
+@font-face{font-family:M;src:url("fonts/Montserrat-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:M;src:url("fonts/Montserrat-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:M;src:url("fonts/Montserrat-SemiBold.ttf") format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:M;src:url("fonts/Montserrat-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:#F9F8F4;color:#17140F;min-height:100dvh;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  display:flex;justify-content:center;
+}
+.wrap{width:430px;max-width:430px;padding:calc(56px + env(safe-area-inset-top)) 22px 40px}
+
+.brand{display:flex;align-items:center;gap:11px;margin-bottom:30px}
+.mark{
+  width:44px;height:44px;border-radius:14px;
+  background:#F6E051;
+  box-shadow:inset 0 1px 0 #FFFFFF, inset 0 -2px 6px 0 #E9B555;
+  display:flex;align-items:center;justify-content:center;
+  font-family:M,sans-serif;font-weight:700;font-size:19px;color:#17140F;
+}
+.brand-t{display:flex;flex-direction:column;gap:2px}
+.brand-n{font-size:17px;font-weight:700;letter-spacing:.5px}
+.brand-s{font-size:11px;color:#A8A294;letter-spacing:.4px}
+
+.h1{font-size:25px;font-weight:700;letter-spacing:-.6px;margin:0 0 7px}
+.sub{font-size:12.5px;color:#8C8674;margin:0 0 22px;line-height:1.5}
+
+.card{
+  background:#FFFFFF;border:1px solid #E8E5DC;border-radius:22px;
+  padding:18px 16px 16px;
+  box-shadow:inset 0 1px 0 #FFFFFF,0 2px 10px rgba(96,80,40,.05);
+}
+.field{margin-bottom:13px}
+.label{display:block;font-size:11px;font-weight:600;letter-spacing:.3px;color:#A8A294;margin-bottom:7px}
+.inputrow{
+  display:flex;align-items:center;gap:8px;
+  background:#FBFAF5;border:1px solid #EDEADF;border-radius:13px;
+  padding:0 13px;height:48px;
+  transition:border-color .18s ease,background .18s ease;
+}
+.inputrow:focus-within{border-color:#E4C43F;background:#FFFDF2}
+.prefix{font-size:13px;font-weight:600;color:#8C8674;font-family:M,sans-serif}
+input{
+  flex:1;min-width:0;height:100%;border:0;background:transparent;outline:none;
+  font-size:15px;color:#17140F;font-family:M,-apple-system,sans-serif;
+  font-variant-numeric:tabular-nums;letter-spacing:.4px;
+}
+input::placeholder{color:#C6C1B2;font-weight:400;letter-spacing:0}
+.eye{
+  border:0;background:transparent;padding:6px;cursor:pointer;
+  font-size:11px;font-weight:600;color:#A8A294;
+}
+
+.tip{
+  min-height:18px;margin:2px 2px 10px;
+  font-size:11.5px;color:#E0483E;letter-spacing:.2px;line-height:1.45;
+}
+.tip.ok{color:#1E9E5A}
+
+.btn{
+  width:100%;height:50px;border-radius:14px;border:0;cursor:pointer;
+  font-size:15px;font-weight:700;letter-spacing:.5px;color:#17140F;
+  background:#F6E051;
+  box-shadow:inset 0 1px 0 #FFFFFF, inset 0 -2px 6px 0 #E9B555;
+  transition:transform .15s ease,filter .15s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn[disabled]{filter:grayscale(.35) brightness(.98);opacity:.75;cursor:default}
+
+.switch{margin-top:16px;text-align:center;font-size:12.5px;color:#8C8674}
+.switch b{color:#17140F;font-weight:700;cursor:pointer;border-bottom:1px solid #E4C43F;padding-bottom:1px}
+
+.foot{margin-top:26px;text-align:center;font-size:10.5px;color:#B8B2A3;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="mark">公</div>
+    <div class="brand-t">
+      <span class="brand-n">公孙离</span>
+      <span class="brand-s">CHAIN RADAR · 链上雷达</span>
+    </div>
+  </div>
+
+  <h1 class="h1" id="title">登录</h1>
+  <p class="sub" id="subtitle">用 5 位 ID 和密码登录你的交易账户</p>
+
+  <div class="card">
+    <div class="field">
+      <label class="label">ID</label>
+      <div class="inputrow">
+        <input id="loginId" type="text" inputmode="numeric" maxlength="5" placeholder="请输入 5 位数字 ID" autocomplete="username">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">密码</label>
+      <div class="inputrow">
+        <input id="password" type="password" placeholder="6 位以上" autocomplete="current-password">
+        <button class="eye" id="eye" type="button">显示</button>
+      </div>
+    </div>
+
+    <div class="field" id="confirmField" hidden>
+      <label class="label">确认密码</label>
+      <div class="inputrow">
+        <input id="password2" type="password" placeholder="再输入一次" autocomplete="new-password">
+      </div>
+    </div>
+
+    <div class="tip" id="tip"></div>
+
+    <button class="btn" id="submit">登录</button>
+
+    <div class="switch" id="switchLine">还没有账户？<b id="switchBtn">立即注册</b></div>
+  </div>
+
+  <div class="foot">继续即表示同意服务条款与隐私政策<br>本平台仅提供技术演示，不构成投资建议</div>
+</div>
+
+<script>
+(function(){
+  var API = '';
+  var mode = 'login';
+  var $ = function(id){ return document.getElementById(id); };
+  var idEl=$('loginId'), passEl=$('password'), pass2El=$('password2');
+  var tipEl=$('tip'), btn=$('submit'), titleEl=$('title'), subEl=$('subtitle');
+  var confirmField=$('confirmField'), switchLine=$('switchLine'), switchBtn=$('switchBtn');
+
+  // 已登录直接进主页
+  try{
+    if(localStorage.getItem('bg_token')){ location.replace('index.html'); return; }
+  }catch(e){}
+
+  function setMode(m){
+    mode=m;
+    if(m==='login'){
+      titleEl.textContent='登录'; subEl.textContent='用 5 位 ID 和密码登录你的交易账户';
+      btn.textContent='登录'; confirmField.hidden=true;
+      switchLine.innerHTML='还没有账户？<b id="switchBtn">立即注册</b>';
+    }else{
+      titleEl.textContent='注册'; subEl.textContent='用 5 位数字 ID 创建账户，密码至少 6 位';
+      btn.textContent='创建账户'; confirmField.hidden=false;
+      switchLine.innerHTML='已有账户？<b id="switchBtn">返回登录</b>';
+    }
+    bindSwitch(); setTip('');
+  }
+  function bindSwitch(){
+    var b=$('switchBtn'); if(!b) return;
+    b.onclick=function(){ setMode(mode==='login'?'register':'login'); };
+  }
+  function setTip(t, ok){
+    tipEl.textContent=t||''; tipEl.className='tip'+(ok?' ok':'');
+  }
+  function busy(on){ btn.disabled=on; btn.textContent=on?'请稍候…':(mode==='login'?'登录':'创建账户'); }
+
+  $('eye').onclick=function(){
+    if(passEl.type==='password'){ passEl.type='text'; this.textContent='隐藏'; }
+    else { passEl.type='password'; this.textContent='显示'; }
+  };
+
+  async function post(path, body){
+    var r = await fetch(API+path, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(body)
+    });
+    var d = {};
+    try{ d = await r.json(); }catch(e){}
+    if(!r.ok) throw new Error(d.error||('请求失败 '+r.status));
+    return d;
+  }
+
+  btn.onclick=async function(){
+    var id=(idEl.value||'').replace(/\D/g,'');
+    var pass=passEl.value;
+    if(!/^\d{5}$/.test(id)) return setTip('请输入 5 位数字 ID');
+    if(pass.length<6) return setTip('密码至少 6 位');
+    if(mode==='register' && pass!==pass2El.value) return setTip('两次输入的密码不一致');
+
+    busy(true); setTip('');
+    try{
+      var d = mode==='login'
+        ? await post('/api/login',{loginId:id,password:pass})
+        : await post('/api/register',{loginId:id,password:pass});
+      localStorage.setItem('bg_token', d.token);
+      localStorage.setItem('bg_user', JSON.stringify(d.user||{}));
+      setTip('成功，正在进入…', true);
+      setTimeout(function(){ location.replace('index.html'); }, 260);
+    }catch(err){
+      setTip(err.message||'出错了');
+      busy(false);
+    }
+  };
+
+  idEl.addEventListener('input', function(){ this.value=this.value.replace(/\D/g,'').slice(0,5); });
+  [idEl,passEl,pass2El].forEach(function(el){
+    el.addEventListener('keydown', function(e){ if(e.key==='Enter') btn.click(); });
+  });
+
+  bindSwitch();
+})();
+</script>
+</body>
+</html>

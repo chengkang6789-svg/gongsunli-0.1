@@ -58,11 +58,14 @@ window.APP_DATA = {
   },
   "trades": [
     {
+      "date": "12-01",
       "time": "09:55",
+      "closeTime": "10:00",
       "side": "long",
-      "open": 98420.5,
-      "close": 98905.0,
+      "open": 60380.0,
+      "close": 60595.5,
       "pnl": 18.6,
+      "pnlAmount": 32.33,
       "size": "0.15 BTC"
     },
     {

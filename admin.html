@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=430,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#F9F8F4">
+<title>控制台 · 公孙离</title>
+<style>
+@font-face{font-family:M;src:url("fonts/Montserrat-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:M;src:url("fonts/Montserrat-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:M;src:url("fonts/Montserrat-SemiBold.ttf") format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:M;src:url("fonts/Montserrat-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:#F9F8F4;color:#17140F;min-height:100dvh;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;display:flex;justify-content:center}
+.wrap{width:430px;max-width:430px;padding:calc(14px + env(safe-area-inset-top)) 14px 56px}
+.num{font-family:M,sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none !important}
+
+/* 顶栏 */
+.top{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.mark{width:36px;height:36px;border-radius:12px;background:#F6E051;box-shadow:inset 0 1px 0 #FFFFFF,inset 0 -2px 5px 0 #E9B555;display:flex;align-items:center;justify-content:center;font-family:M,sans-serif;font-weight:700;font-size:15px}
+.bt{font-size:15px;font-weight:700;letter-spacing:.3px}
+.bs{font-size:10.5px;color:#A8A294;letter-spacing:.3px;margin-top:1px}
+.logout{margin-left:auto;font-size:11px;font-weight:600;color:#A8A294;background:transparent;border:0;cursor:pointer;padding:6px 2px}
+
+/* 一级导航 */
+.nav{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;position:sticky;top:0;z-index:5;padding:2px 0}
+.nav::-webkit-scrollbar{display:none}
+.nb{flex:1 0 auto;min-width:60px;height:36px;border-radius:11px;border:1px solid #E8E5DC;background:#fff;font-size:12.5px;font-weight:600;letter-spacing:.3px;color:#8C8674;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.nb.on{background:#17140F;border-color:#17140F;color:#fff}
+
+/* 卡片 */
+.card{background:#fff;border:1px solid #E8E5DC;border-radius:20px;padding:14px 15px;margin-bottom:11px;box-shadow:inset 0 1px 0 #fff,0 1px 6px rgba(96,80,40,.05)}
+.ch{display:flex;align-items:center;gap:7px;margin-bottom:12px}
+.ch b{font-size:12.5px;font-weight:700;letter-spacing:.3px}
+.ch span{margin-left:auto;font-size:10.5px;color:#B0AA9C}
+.hint{font-size:10.5px;line-height:1.55;color:#B0AA9C;margin:-4px 0 11px}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:11px}
+.kpi{background:#fff;border:1px solid #E8E5DC;border-radius:18px;padding:12px 13px;box-shadow:inset 0 1px 0 #fff,0 1px 6px rgba(96,80,40,.05)}
+.kpi .k{font-size:10.5px;color:#A8A294;letter-spacing:.2px}
+.kpi .v{font-family:M,sans-serif;font-variant-numeric:tabular-nums;font-size:21px;font-weight:700;letter-spacing:-.4px;margin-top:4px}
+.kpi .v em{font-size:10.5px;font-weight:600;font-style:normal;color:#B0AA9C;margin-left:3px}
+.kpi .v.up{color:#1E9E5A}.kpi .v.down{color:#E0483E}.kpi .v.warn{color:#C8880B}
+
+/* 分段 / 子导航 */
+.seg{display:flex;gap:5px;background:#F4F1E8;padding:4px;border-radius:12px;margin-bottom:11px}
+.sb{flex:1;height:32px;border:0;border-radius:9px;background:transparent;font-size:12px;font-weight:600;color:#8C8674;cursor:pointer;transition:background .15s,color .15s}
+.sb.on{background:#fff;color:#17140F;box-shadow:0 1px 3px rgba(120,100,30,.14),inset 0 1px 0 #fff}
+
+/* 表单 */
+.fld{display:block;margin-bottom:10px}
+.fld>span{display:block;font-size:10.5px;font-weight:600;letter-spacing:.3px;color:#A8A294;margin-bottom:5px}
+input,textarea,select{width:100%;border:1px solid #EDEADF;background:#FBFAF5;border-radius:11px;padding:10px 12px;font-size:13px;color:#17140F;outline:none;font-family:M,-apple-system,sans-serif;font-variant-numeric:tabular-nums;transition:border-color .15s,background .15s}
+input:focus,textarea:focus,select:focus{border-color:#E4C43F;background:#FFFDF2}
+textarea{min-height:96px;resize:vertical;line-height:1.55;letter-spacing:0;font-family:-apple-system,"PingFang SC",sans-serif}
+select{appearance:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+
+.search{display:flex;gap:8px;margin-bottom:8px}
+.search input{flex:1;min-width:0}
+
+.btn{width:100%;height:42px;border-radius:12px;border:0;cursor:pointer;font-size:13px;font-weight:700;letter-spacing:.4px;color:#17140F;background:#F6E051;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 5px 0 #E9B555;transition:transform .13s}
+.btn:active{transform:scale(.988)}
+.btn.ghost{background:#fff;border:1px solid #E8E5DC;box-shadow:inset 0 1px 0 #fff;color:#5A5A5F}
+.btn.sm{height:34px;font-size:11.5px;padding:0 12px;width:auto}
+.btn.danger{background:#fff;border:1px solid #F0CFCB;color:#E0483E}
+.btn[disabled]{opacity:.55;cursor:default}
+.rowbtns{display:flex;gap:8px;margin-top:2px}
+.rowbtns .btn{flex:1}
+
+.tip{min-height:15px;font-size:11px;color:#E0483E;margin:6px 1px;line-height:1.45}
+.tip.ok{color:#1E9E5A}
+
+/* 列表 */
+.list{margin-top:2px}
+.item{display:flex;align-items:center;gap:9px;padding:11px 0;border-top:1px solid #F4F2EA}
+.item:first-child{border-top:0}
+.item-main{flex:1;min-width:0}
+.item-k{font-size:12.5px;font-weight:600;color:#17140F;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-s{font-size:10.5px;color:#A8A294;margin-top:2px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-v{font-size:13px;font-weight:600;white-space:nowrap;font-family:M,sans-serif;font-variant-numeric:tabular-nums;color:#17140F}
+.item-v.up{color:#1E9E5A}.item-v.down{color:#E0483E}
+.chev{color:#CFC9BA;font-size:15px;line-height:1;flex:0 0 auto}
+.item-btn{flex:0 0 auto;border:1px solid #E8E5DC;background:#fff;color:#5A5A5F;border-radius:8px;font-size:10.5px;font-weight:600;padding:5px 8px;cursor:pointer}
+.item-btn.del{border-color:#F0CFCB;color:#E0483E}
+.item-btn.ok{border-color:#BFE3CC;color:#1E9E5A}
+.empty{text-align:center;font-size:11.5px;color:#B0AA9C;padding:20px 0}
+
+.chip{flex:0 0 auto;font-size:10px;font-weight:700;letter-spacing:.3px;padding:3px 8px;border-radius:7px}
+.chip.pending{background:#FDF3D6;color:#B98500}
+.chip.approved{background:#E7F5EC;color:#1E9E5A}
+.chip.rejected{background:#FBE9E7;color:#D8412F}
+
+/* 用户详情 */
+.dbar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.db{border:1px solid #E8E5DC;background:#fff;border-radius:10px;font-size:12px;font-weight:600;color:#5A5A5F;padding:8px 13px;cursor:pointer}
+.dtitle{flex:1;text-align:center;font-size:14px;font-weight:700;letter-spacing:.2px}
+.dbar>span:last-child{width:54px}
+.usum{font-size:11px;color:#A8A294;text-align:center;margin:-4px 0 10px;letter-spacing:.3px}
+.dt{display:none}.dt.on{display:block}
+.tab{display:none}.tab.on{display:block}
+.login-box{max-width:340px;margin:56px auto 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="mark">公</div>
+    <div><div class="bt">控制台</div><div class="bs">公孙离 · 链上雷达</div></div>
+    <button class="logout" id="logoutBtn" hidden>退出</button>
+  </div>
+
+  <!-- 登录 -->
+  <div id="loginPane">
+    <div class="card login-box" style="max-width:none">
+      <div class="ch"><b>管理员登录</b></div>
+      <label class="fld"><span>管理密码</span><input id="adminPass" type="password" placeholder="请输入管理密码" autocomplete="current-password"></label>
+      <div class="tip" id="loginTip"></div>
+      <button class="btn" id="loginBtn">进入控制台</button>
+    </div>
+  </div>
+
+  <!-- 控制台 -->
+  <div id="app" hidden>
+    <div class="nav" id="nav">
+      <button class="nb on" data-tab="overview">概览</button>
+      <button class="nb" data-tab="users">用户</button>
+      <button class="nb" data-tab="finance">财务</button>
+      <button class="nb" data-tab="rank">榜单</button>
+      <button class="nb" data-tab="settings">设置</button>
+    </div>
+
+    <section class="tab on" id="tab-overview">
+      <div class="kpis" id="kpis"></div>
+      <div class="card"><div class="ch"><b>最近流水</b><span>全部用户</span></div><div class="list" id="ovLedger"></div></div>
+    </section>
+
+    <section class="tab" id="tab-users">
+      <div class="card">
+        <div class="ch"><b>用户</b><span id="userCount"></span></div>
+        <div class="search"><input id="userQuery" placeholder="ID / 手机号 / 邀请码"><button class="btn sm" id="searchBtn">搜索</button></div>
+        <div class="list" id="userList"></div>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-finance">
+      <div class="card">
+        <div class="ch"><b>提现工单</b><span id="reqCount"></span></div>
+        <div class="seg" id="reqSeg">
+          <button class="sb on" data-st="pending">待处理</button>
+          <button class="sb" data-st="approved">已通过</button>
+          <button class="sb" data-st="rejected">已驳回</button>
+        </div>
+        <div class="list" id="reqList"></div>
+      </div>
+      <div class="card"><div class="ch"><b>全部流水</b><span>最近 200</span></div><div class="list" id="finLedger"></div></div>
+    </section>
+
+    <section class="tab" id="tab-rank">
+      <div class="card">
+        <div class="ch"><b>盈利榜</b><span>按金额排序取前 5</span></div>
+        <div id="rankRows"></div>
+        <button class="btn ghost sm" id="rankAdd" style="margin-top:9px">+ 增加一行</button>
+        <div class="tip" id="rankTip"></div>
+        <button class="btn" id="rankBtn" style="margin-top:9px">保存榜单</button>
+      </div>
+      <div class="card">
+        <div class="ch"><b>热门交易员信号</b><span>玩家榜单页</span></div>
+        <textarea id="signalText" placeholder="粘贴实盘信号原文，会直接显示在玩家「热门交易员」卡片"></textarea>
+        <div class="tip" id="signalTip"></div>
+        <button class="btn" id="signalBtn">保存信号</button>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-settings">
+      <div class="card">
+        <div class="ch"><b>修改管理密码</b></div>
+        <label class="fld"><span>新密码（至少 6 位）</span><input id="newPass" type="password" placeholder="输入新管理密码"></label>
+        <label class="fld"><span>确认新密码</span><input id="newPass2" type="password" placeholder="再输入一次"></label>
+        <div class="tip" id="pwTip"></div>
+        <button class="btn" id="pwBtn">保存新密码</button>
+      </div>
+      <div class="card"><div class="ch"><b>操作日志</b><span>最近 200</span></div><div class="list" id="auditList"></div></div>
+      <div class="card"><div class="ch"><b>系统信息</b></div><div class="list" id="sysInfo"></div></div>
+    </section>
+  </div>
+
+  <!-- 用户详情 -->
+  <div id="detail" hidden>
+    <div class="dbar"><button class="db" id="detailBack">返回</button><span class="dtitle" id="dTitle">用户</span><span></span></div>
+    <div class="usum" id="dSummary"></div>
+    <div class="seg" id="dSeg">
+      <button class="sb on" data-dt="profile">资料</button>
+      <button class="sb" data-dt="fund">资金</button>
+      <button class="sb" data-dt="display">展示</button>
+      <button class="sb" data-dt="trade">交易</button>
+    </div>
+
+    <section class="dt on" id="dt-profile">
+      <div class="card">
+        <div class="ch"><b>账户资料</b><span id="dId"></span></div>
+        <div class="grid2">
+          <label class="fld"><span>绑定手机号</span><input id="pPhone" placeholder="未绑定"></label>
+          <label class="fld"><span>绑定微信</span><input id="pWechat" placeholder="wxid_..."></label>
+        </div>
+        <div class="grid3">
+          <label class="fld"><span>VIP 等级</span><input id="pVip" class="num" inputmode="numeric"></label>
+          <label class="fld"><span>返佣收益</span><input id="pEarn" class="num" inputmode="decimal"></label>
+          <label class="fld"><span>邀请码</span><input id="pCode" class="num"></label>
+        </div>
+        <label class="fld"><span>重置登录密码（留空不改）</span><input id="pPass" type="password" placeholder="至少 6 位"></label>
+        <div class="tip" id="profileTip"></div>
+        <button class="btn" id="profileBtn">保存资料</button>
+      </div>
+    </section>
+
+    <section class="dt" id="dt-fund">
+      <div class="card">
+        <div class="ch"><b>余额</b><span id="dBal"></span></div>
+        <div class="grid2">
+          <label class="fld"><span>金额（正加负减）</span><input id="aAmount" class="num" inputmode="decimal" placeholder="100 或 -50"></label>
+          <label class="fld"><span>类型</span><select id="aType"><option value="deposit">充值</option><option value="withdraw">扣款</option><option value="admin_adjust">其它调整</option></select></label>
+        </div>
+        <label class="fld"><span>备注（写入流水）</span><input id="aNote" placeholder="例如 活动奖励"></label>
+        <div class="tip" id="adjustTip"></div>
+        <button class="btn" id="adjustBtn">确认记账</button>
+      </div>
+      <div class="card"><div class="ch"><b>余额流水</b></div><div class="list" id="ledgerList"></div></div>
+    </section>
+
+    <section class="dt" id="dt-display">
+      <div class="card">
+        <div class="ch"><b>首页仪表盘</b><span>手动展示口径</span></div>
+        <p class="hint">这四个数字直接显示在玩家首页，手工设定，不与成交自动联动。</p>
+        <div class="grid2">
+          <label class="fld"><span>最大仓位占用率</span><input id="mPosition" placeholder="62%"></label>
+          <label class="fld"><span>最大回撤</span><input id="mDrawdown" placeholder="−12.4%"></label>
+        </div>
+        <div class="grid2">
+          <label class="fld"><span>未实现盈亏 (USDC)</span><input id="mPnl" class="num" inputmode="decimal"></label>
+          <label class="fld"><span>昨日收益 (USDC)</span><input id="mYesterday" class="num" inputmode="decimal"></label>
+        </div>
+        <div class="tip" id="metricTip"></div>
+        <button class="btn" id="metricBtn">保存展示数据</button>
+      </div>
+      <div class="card">
+        <div class="ch"><b>我的成员</b><span id="memberCount"></span></div>
+        <p class="hint">手动名单，仅用于「我的成员」页展示，与真实邀请关系不联动。</p>
+        <div class="list" id="memberList"></div>
+        <div class="grid3">
+          <label class="fld"><span>成员ID</span><input id="mbId" class="num" placeholder="03910"></label>
+          <label class="fld"><span>加入日期</span><input id="mbJoined" class="num" placeholder="11-02"></label>
+          <label class="fld"><span>返佣</span><input id="mbAmount" class="num" inputmode="decimal" placeholder="296.4"></label>
+        </div>
+        <div class="tip" id="memberTip"></div>
+        <button class="btn ghost sm" id="memberAdd">+ 添加成员</button>
+      </div>
+    </section>
+
+    <section class="dt" id="dt-trade">
+      <div class="card"><div class="ch"><b>成交记录</b><span id="tradeCount"></span></div><div class="list" id="tradeList"></div></div>
+      <div class="card">
+        <div class="ch"><b id="tradeFormTitle">添加成交</b><span id="tradeModeChip">新增</span></div>
+        <div class="grid3">
+          <label class="fld"><span>日期</span><input id="tDate" class="num" placeholder="12-02"></label>
+          <label class="fld"><span>下单</span><input id="tTime" class="num" placeholder="01:20"></label>
+          <label class="fld"><span>平仓</span><input id="tClose" class="num" placeholder="01:25"></label>
+        </div>
+        <div class="grid2">
+          <label class="fld"><span>方向</span><select id="tSide"><option value="long">开多</option><option value="short">开空</option></select></label>
+          <label class="fld"><span>仓位</span><input id="tSize" placeholder="0.15 BTC"></label>
+        </div>
+        <div class="grid2">
+          <label class="fld"><span>开仓价</span><input id="tOpen" class="num" inputmode="decimal"></label>
+          <label class="fld"><span>平仓价</span><input id="tClosePx" class="num" inputmode="decimal"></label>
+        </div>
+        <div class="grid2">
+          <label class="fld"><span>收益率 %</span><input id="tPnl" class="num" inputmode="decimal"></label>
+          <label class="fld"><span>盈亏金额</span><input id="tPnlAmt" class="num" inputmode="decimal"></label>
+        </div>
+        <div class="tip" id="tradeTip"></div>
+        <div class="rowbtns">
+          <button class="btn ghost sm" id="tradeCalc">按价格算盈亏</button>
+          <button class="btn sm" id="tradeBtn">上传</button>
+          <button class="btn ghost sm" id="tradeCancel" hidden>取消</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id);};
+  var TOKEN_KEY='bg_admin_token';
+  function tok(){try{return localStorage.getItem(TOKEN_KEY)||'';}catch(e){return '';}}
+  function money(n){return Number(n||0).toFixed(2);}
+  function signed(n){var v=Number(n||0);return (v>=0?'+':'−')+Math.abs(v).toFixed(2);}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function dt(s){try{return new Date(s).toLocaleString('zh-CN');}catch(e){return s||'';}}
+  function typeName(t){return t==='deposit'?'充值':t==='withdraw'?'提现':t==='init'?'开户':'调整';}
+  function statusChip(s){var m={pending:['待处理','pending'],approved:['已通过','approved'],rejected:['已驳回','rejected']};var x=m[s]||[s,'pending'];return '<span class="chip '+x[1]+'">'+x[0]+'</span>';}
+
+  function api(path,opts){
+    opts=opts||{};var h={'Content-Type':'application/json'};if(tok())h['Authorization']='Bearer '+tok();
+    return fetch(path,Object.assign({},opts,{headers:h})).then(function(r){
+      return r.json().catch(function(){return {};}).then(function(d){
+        if(r.status===401){setLogged(false);throw new Error(d.error||'需要登录');}
+        if(!r.ok)throw new Error(d.error||('请求失败 '+r.status));
+        return d;
+      });
+    });
+  }
+  function setLogged(on){
+    $('loginPane').hidden=on;$('app').hidden=!on;$('logoutBtn').hidden=!on;
+    if(!on){localStorage.removeItem(TOKEN_KEY);$('detail').hidden=true;}
+    if(on){loadOverview();}
+  }
+
+  /* ---------- 登录 ---------- */
+  $('loginBtn').onclick=async function(){
+    var p=$('adminPass').value.trim(),tip=$('loginTip');tip.className='tip';tip.textContent='';
+    if(!p){tip.textContent='请输入管理密码';return;}
+    this.disabled=true;
+    try{
+      var d=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:p})}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});});
+      if(!d.ok)throw new Error(d.j.error||'密码不对');
+      localStorage.setItem(TOKEN_KEY,d.j.token);setLogged(true);
+    }catch(e){tip.textContent=e.message||'登录失败';}
+    finally{this.disabled=false;}
+  };
+  $('adminPass').addEventListener('keydown',function(e){if(e.key==='Enter')$('loginBtn').click();});
+  $('logoutBtn').onclick=function(){setLogged(false);};
+
+  /* ---------- 主导航 ---------- */
+  function switchTab(tab){
+    Array.prototype.forEach.call(document.querySelectorAll('#nav .nb'),function(b){b.classList.toggle('on',b.dataset.tab===tab);});
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(x){x.classList.toggle('on',x.id==='tab-'+tab);});
+    $('detail').hidden=true; $('app').hidden=false;
+    if(tab==='overview')loadOverview();
+    else if(tab==='users')loadUsers($('userQuery').value.trim());
+    else if(tab==='finance')loadRequests(reqFilter),loadFinLedger();
+    else if(tab==='rank')loadRank(),loadSignal();
+    else if(tab==='settings')loadAudit(),renderSysInfo();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#nav .nb'),function(b){b.onclick=function(){switchTab(b.dataset.tab);};});
+
+  /* ---------- 概览 ---------- */
+  async function loadOverview(){
+    try{
+      var d=await api('/api/admin/overview');
+      $('kpis').innerHTML=
+        kpi('用户总数',d.users,'人','')+
+        kpi('总余额',money(d.totalBalance),'USDC','')+
+        kpi('累计成交盈亏',signed(d.totalPnl),'USDC',d.totalPnl>=0?'up':'down')+
+        kpi('待处理提现',d.pendingWithdraw||0,'单',(d.pendingWithdraw>0)?'warn':'');
+    }catch(e){}
+    try{
+      var l=await api('/api/admin/ledger/all');var list=l.ledger||[];
+      $('ovLedger').innerHTML=list.length?list.slice(0,30).map(function(e){
+        var up=Number(e.amount)>=0;
+        return '<div class="item"><div class="item-main"><div class="item-k">'+esc(e.note||typeName(e.type))+'</div><div class="item-s">'+esc(e.loginId||e.phone||String(e.userId).slice(0,8))+' · '+dt(e.createdAt)+'</div></div><div class="item-v '+(up?'up':'down')+'">'+(up?'+':'−')+Math.abs(Number(e.amount)).toFixed(2)+'</div></div>';
+      }).join(''):'<div class="empty">暂无流水</div>';
+    }catch(e){}
+  }
+  function kpi(k,v,unit,cls){return '<div class="kpi"><div class="k">'+esc(k)+'</div><div class="v '+(cls||'')+'">'+v+(unit?'<em>'+esc(unit)+'</em>':'')+'</div></div>';}
+
+  /* ---------- 用户 ---------- */
+  var usersList=[];
+  async function loadUsers(q){
+    try{var d=await api('/api/admin/users'+(q?('?q='+encodeURIComponent(q)):''));usersList=d.users||[];renderUsers(usersList);}catch(e){}
+  }
+  function renderUsers(list){
+    $('userCount').textContent=list.length?(list.length+' 个'):'';
+    var box=$('userList');
+    if(!list.length){box.innerHTML='<div class="empty">没有匹配的用户</div>';return;}
+    box.innerHTML=list.map(function(u,i){
+      var name=u.loginId?('ID '+u.loginId):(u.phone||String(u.id).slice(0,8));
+      return '<div class="item user-item" data-i="'+i+'" style="cursor:pointer"><div class="item-main"><div class="item-k">'+esc(name)+'</div><div class="item-s">'+(u.phone?esc(u.phone)+' · ':'')+'邀请码 '+esc(u.inviteCode)+' · VIP'+esc(u.vip)+' · '+esc(u.days)+'天</div></div><div class="item-v">'+money(u.balance)+'</div><div class="chev">›</div></div>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('.user-item'),function(el){el.onclick=function(){openDetail(list[+el.dataset.i]);};});
+  }
+  $('searchBtn').onclick=function(){loadUsers($('userQuery').value.trim());};
+  $('userQuery').addEventListener('keydown',function(e){if(e.key==='Enter')$('searchBtn').click();});
+
+  /* ---------- 用户详情 ---------- */
+  var cur=null, editTradeId=null, _trades=[];
+  function switchDetail(dt){
+    Array.prototype.forEach.call(document.querySelectorAll('#dSeg .sb'),function(b){b.classList.toggle('on',b.dataset.dt===dt);});
+    Array.prototype.forEach.call(document.querySelectorAll('.dt'),function(x){x.classList.toggle('on',x.id==='dt-'+dt);});
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#dSeg .sb'),function(b){b.onclick=function(){switchDetail(b.dataset.dt);};});
+  $('detailBack').onclick=function(){$('detail').hidden=true;$('app').hidden=false;switchTab('users');};
+
+  async function openDetail(u){
+    cur=u; editTradeId=null;
+    $('app').hidden=true;$('detail').hidden=false;window.scrollTo(0,0);
+    $('dTitle').textContent=u.loginId?('ID '+u.loginId):(u.phone||String(u.id).slice(0,8));
+    $('dSummary').textContent='注册 '+dt(u.createdAt)+' · 邀请码 '+u.inviteCode;
+    $('dId').textContent=u.loginId?('ID '+u.loginId):String(u.id).slice(0,8);
+    $('pPhone').value=u.phone||''; $('pWechat').value=u.wechat||''; $('pVip').value=u.vip==null?0:u.vip;
+    $('pEarn').value=u.referralEarnings==null?0:u.referralEarnings; $('pCode').value=u.inviteCode||''; $('pPass').value='';
+    ['aAmount','aNote','mbId','mbJoined','mbAmount'].forEach(function(id){$(id).value='';});
+    ['profileTip','adjustTip','metricTip','memberTip','tradeTip'].forEach(function(id){$(id).textContent='';});
+    $('dBal').textContent=money(u.balance)+' USDC';
+    resetTradeForm(); switchDetail('profile');
+    loadLedger(u.id); loadMetrics(u.id); loadMembers(u.id); loadTrades(u.id);
+  }
+
+  $('profileBtn').onclick=async function(){
+    if(!cur)return;var tip=$('profileTip');tip.className='tip';tip.textContent='';
+    var body={userId:cur.id,phone:$('pPhone').value.trim(),wechat:$('pWechat').value.trim(),vip:Number($('pVip').value)||0,referralEarnings:Number($('pEarn').value)||0,inviteCode:$('pCode').value.trim()};
+    var np=$('pPass').value;if(np)body.password=np;
+    this.disabled=true;
+    try{var d=await api('/api/admin/user/update',{method:'POST',body:JSON.stringify(body)});cur=Object.assign(cur,d.user);$('dTitle').textContent=cur.loginId?('ID '+cur.loginId):(cur.phone||String(cur.id).slice(0,8));tip.className='tip ok';tip.textContent='资料已保存';$('pPass').value='';loadUsers($('userQuery').value.trim());}
+    catch(e){tip.textContent=e.message;}finally{this.disabled=false;}
+  };
+
+  async function loadLedger(userId){
+    try{var d=await api('/api/admin/ledger?userId='+encodeURIComponent(userId));$('dBal').textContent=money(d.balance)+' USDC';
+      var list=d.ledger||[];
+      $('ledgerList').innerHTML=list.length?list.map(function(e){var up=Number(e.amount)>=0;return '<div class="item"><div class="item-main"><div class="item-k">'+esc(e.note||typeName(e.type))+'</div><div class="item-s">'+dt(e.createdAt)+' · '+esc(e.operator)+'</div></div><div class="item-v '+(up?'up':'down')+'">'+(up?'+':'−')+Math.abs(Number(e.amount)).toFixed(2)+'</div></div>';}).join(''):'<div class="empty">暂无流水</div>';
+    }catch(e){}
+  }
+  $('adjustBtn').onclick=async function(){
+    if(!cur)return;var amt=Number($('aAmount').value),tip=$('adjustTip');tip.className='tip';tip.textContent='';
+    if(!isFinite(amt)||amt===0){tip.textContent='请输入非 0 的数字';return;}
+    this.disabled=true;
+    try{var d=await api('/api/admin/adjust',{method:'POST',body:JSON.stringify({userId:cur.id,amount:amt,note:$('aNote').value.trim(),type:$('aType').value})});cur.balance=d.balance;tip.className='tip ok';tip.textContent='已记账，当前余额 '+money(d.balance);$('aAmount').value='';$('aNote').value='';loadLedger(cur.id);loadUsers($('userQuery').value.trim());}
+    catch(e){tip.textContent=e.message;}finally{this.disabled=false;}
+  };
+
+  async function loadMetrics(userId){
+    try{var d=await api('/api/admin/dashboard?userId='+encodeURIComponent(userId));var x=d.dashboard||{};
+      $('mPosition').value=x.position||'';$('mDrawdown').value=x.drawdown||'';$('mPnl').value=(x.pnl==null?'':x.pnl);$('mYesterday').value=(x.yesterday==null?'':x.yesterday);
+    }catch(e){}
+  }
+  $('metricBtn').onclick=async function(){
+    if(!cur)return;var tip=$('metricTip');tip.className='tip';tip.textContent='';this.disabled=true;
+    try{await api('/api/admin/dashboard',{method:'POST',body:JSON.stringify({userId:cur.id,position:$('mPosition').value.trim(),drawdown:$('mDrawdown').value.trim(),pnl:Number($('mPnl').value)||0,yesterday:Number($('mYesterday').value)||0})});tip.className='tip ok';tip.textContent='已保存，玩家首页即时生效';}
+    catch(e){tip.textContent=e.message;}finally{this.disabled=false;}
+  };
+
+  async function loadMembers(userId){
+    try{var d=await api('/api/admin/members?userId='+encodeURIComponent(userId));var list=d.members||[];
+      $('memberCount').textContent=list.length?(list.length+' 人'):'';
+      $('memberList').innerHTML=list.length?list.map(function(m){return '<div class="item"><div class="item-main"><div class="item-k">Bot-id-'+esc(m.id)+'</div><div class="item-s">'+esc(m.joined)+' 加入</div></div><div class="item-v up">'+signed(m.amount)+'</div><button class="item-btn del" data-id="'+esc(m.id)+'">删除</button></div>';}).join(''):'<div class="empty">还没有成员</div>';
+      Array.prototype.forEach.call($('memberList').querySelectorAll('.item-btn.del'),function(b){b.onclick=async function(){if(!confirm('移除该成员？'))return;try{await api('/api/admin/members/delete',{method:'POST',body:JSON.stringify({userId:cur.id,memberId:b.dataset.id})});loadMembers(cur.id);}catch(e){alert(e.message);}};});
+    }catch(e){}
+  }
+  $('memberAdd').onclick=async function(){
+    if(!cur)return;var tip=$('memberTip');tip.className='tip';tip.textContent='';if(!$('mbId').value.trim()){tip.textContent='请填成员ID';return;}
+    this.disabled=true;
+    try{await api('/api/admin/members',{method:'POST',body:JSON.stringify({userId:cur.id,memberId:$('mbId').value.trim(),joined:$('mbJoined').value.trim(),amount:Number($('mbAmount').value)||0})});$('mbId').value='';$('mbJoined').value='';$('mbAmount').value='';tip.className='tip ok';tip.textContent='已添加';loadMembers(cur.id);}
+    catch(e){tip.textContent=e.message;}finally{this.disabled=false;}
+  };
+
+  async function loadTrades(userId){
+    try{var d=await api('/api/admin/trades?userId='+encodeURIComponent(userId));renderTrades(d.trades||[]);}catch(e){renderTrades([]);}
+  }
+  function renderTrades(list){
+    _trades=list||[];$('tradeCount').textContent=list.length?(list.length+' 条'):'';
+    var box=$('tradeList');
+    if(!list.length){box.innerHTML='<div class="empty">还没有成交记录</div>';return;}
+    box.innerHTML=list.map(function(t,i){
+      var up=Number(t.pnlAmount)>=0;
+      return '<div class="item"><div class="item-main"><div class="item-k">'+(t.side==='long'?'开多':'开空')+' · '+fmtPx(t.open)+' → '+fmtPx(t.close)+'</div><div class="item-s">'+esc(t.date)+' '+esc(t.time)+' - '+esc(t.closeTime)+' · '+esc(t.size)+'</div></div><div class="item-v '+(up?'up':'down')+'">'+(up?'+':'−')+Math.abs(Number(t.pnlAmount)).toFixed(2)+'</div><button class="item-btn" data-i="'+i+'">编辑</button><button class="item-btn del" data-id="'+esc(t.id)+'">删</button></div>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('.item-btn[data-i]'),function(b){b.onclick=function(){startEditTrade(_trades[+b.dataset.i]);};});
+    Array.prototype.forEach.call(box.querySelectorAll('.item-btn.del'),function(b){b.onclick=async function(){if(!confirm('删除这条成交记录？'))return;try{await api('/api/admin/trades/delete',{method:'POST',body:JSON.stringify({id:b.dataset.id})});loadTrades(cur.id);}catch(e){alert(e.message);}};});
+  }
+  function fmtPx(v){var n=Number(v);return isFinite(n)?(n?n.toFixed(1):'0'):'—';}
+  function startEditTrade(t){
+    if(!t)return;editTradeId=t.id;
+    $('tDate').value=t.date||'';$('tTime').value=t.time||'';$('tClose').value=t.closeTime||'';$('tSide').value=t.side||'long';$('tSize').value=t.size||'';
+    $('tOpen').value=t.open;$('tClosePx').value=t.close;$('tPnl').value=t.pnl;$('tPnlAmt').value=t.pnlAmount;
+    $('tradeFormTitle').textContent='编辑成交';$('tradeModeChip').textContent='编辑中';$('tradeBtn').textContent='保存修改';$('tradeCancel').hidden=false;
+    $('tradeTip').className='tip';$('tradeTip').textContent='正在编辑：'+esc(t.date)+' '+esc(t.time);
+    $('dt-trade').scrollIntoView({block:'nearest'});
+  }
+  function resetTradeForm(){
+    editTradeId=null;
+    $('tradeFormTitle').textContent='添加成交';$('tradeModeChip').textContent='新增';var b=$('tradeBtn');if(b)b.textContent='上传';var c=$('tradeCancel');if(c)c.hidden=true;
+    ['tDate','tTime','tClose','tSize','tOpen','tClosePx','tPnl','tPnlAmt'].forEach(function(id){if($(id))$(id).value='';});
+  }
+  $('tradeCancel').onclick=function(){$('tradeTip').textContent='';resetTradeForm();};
+  $('tradeCalc').onclick=function(){
+    var o=Number($('tOpen').value),c=Number($('tClosePx').value),size=parseFloat(($('tSize').value||'0').replace(/[^\d.]/g,''))||0,tip=$('tradeTip');
+    if(!o||!c||!size){tip.className='tip';tip.textContent='先填开仓价、平仓价和仓位';return;}
+    var amt=(c-o)*size;if($('tSide').value==='short')amt=-amt;$('tPnlAmt').value=amt.toFixed(2);
+    var margin=size*o/10;if(margin>0)$('tPnl').value=(amt/margin*100).toFixed(1);
+    tip.className='tip ok';tip.textContent='已按 10 倍杠杆估算';
+  };
+  $('tradeBtn').onclick=async function(){
+    if(!cur)return;var tip=$('tradeTip');tip.className='tip';tip.textContent='';
+    if(!$('tTime').value.trim()||!$('tClose').value.trim()){tip.textContent='请填下单和平仓时间';return;}
+    var t={date:$('tDate').value.trim()||new Date().toISOString().slice(5,10),time:$('tTime').value.trim(),closeTime:$('tClose').value.trim(),side:$('tSide').value,size:$('tSize').value.trim(),open:Number($('tOpen').value)||0,close:Number($('tClosePx').value)||0,pnl:Number($('tPnl').value)||0,pnlAmount:Number($('tPnlAmt').value)||0};
+    this.disabled=true;
+    try{
+      if(editTradeId){t.id=editTradeId;await api('/api/admin/trades/update',{method:'POST',body:JSON.stringify(t)});tip.className='tip ok';tip.textContent='已保存修改';resetTradeForm();}
+      else{var d=await api('/api/admin/trades',{method:'POST',body:JSON.stringify({userId:cur.id,trade:t})});tip.className='tip ok';tip.textContent='已上传 '+d.added+' 条';}
+      loadTrades(cur.id);
+    }catch(e){tip.textContent=e.message;}finally{this.disabled=false;}
+  };
+
+  /* ---------- 财务 ---------- */
+  var reqFilter='pending';
+  Array.prototype.forEach.call(document.querySelectorAll('#reqSeg .sb'),function(b){b.onclick=function(){Array.prototype.forEach.call(document.querySelectorAll('#reqSeg .sb'),function(x){x.classList.remove('on');});b.classList.add('on');reqFilter=b.dataset.st;loadRequests(reqFilter);};});
+  async function loadRequests(st){
+    try{
+      var d=await api('/api/admin/requests?status='+encodeURIComponent(st||''));var list=d.requests||[];
+      $('reqCount').textContent=list.length?(list.length+' 单'):'';
+      var box=$('reqList');
+      if(!list.length){box.innerHTML='<div class="empty">没有'+({pending:'待处理',approved:'已通过',rejected:'已驳回'}[st]||'')+'的单</div>';return;}
+      box.innerHTML=list.map(function(r){
+        var who=r.loginId?('ID '+r.loginId):(r.phone||String(r.userId).slice(0,8));
+        var acts=r.status==='pending'?('<button class="item-btn ok" data-id="'+esc(r.id)+'" data-act="approve">通过</button><button class="item-btn del" data-id="'+esc(r.id)+'" data-act="reject">驳回</button>'):'';
+        return '<div class="item"><div class="item-main"><div class="item-k">'+esc(who)+' · 提现 '+money(r.amount)+'</div><div class="item-s">'+esc((r.address||'').slice(0,10))+'… · '+dt(r.createdAt)+'</div></div>'+statusChip(r.status)+acts+'</div>';
+      }).join('');
+      Array.prototype.forEach.call(box.querySelectorAll('.item-btn[data-act]'),function(b){b.onclick=async function(){
+        var act=b.dataset.act; if(!confirm(act==='approve'?('确认通过这单提现？将从余额扣除'):'确认驳回？'))return;
+        try{await api('/api/admin/requests/review',{method:'POST',body:JSON.stringify({id:b.dataset.id,action:act})});loadRequests(reqFilter);loadOverview();}
+        catch(e){alert(e.message);}
+      };});
+    }catch(e){}
+  }
+  async function loadFinLedger(){
+    try{var d=await api('/api/admin/ledger/all');var list=d.ledger||[];
+      $('finLedger').innerHTML=list.length?list.map(function(e){var up=Number(e.amount)>=0;return '<div class="item"><div class="item-main"><div class="item-k">'+esc(e.note||typeName(e.type))+'</div><div class="item-s">'+esc(e.loginId||e.phone||String(e.userId).slice(0,8))+' · '+dt(e.createdAt)+'</div></div><div class="item-v '+(up?'up':'down')+'">'+(up?'+':'−')+Math.abs(Number(e.amount)).toFixed(2)+'</div></div>';}).join(''):'<div class="empty">暂无流水</div>';
+    }catch(e){}
+  }
+
+  /* ---------- 榜单 ---------- */
+  var rankData=[];
+  function renderRank(){
+    var box=$('rankRows');
+    if(!rankData.length){box.innerHTML='<div class="empty">还没有数据，点「增加一行」</div>';return;}
+    box.innerHTML=rankData.map(function(r,i){return '<div class="grid2" style="margin-bottom:8px"><input placeholder="用户ID" value="'+esc(r.id||'')+'" data-i="'+i+'" data-f="id" class="num"><input placeholder="盈利金额" value="'+esc(r.amount||'')+'" data-i="'+i+'" data-f="amount" class="num" inputmode="decimal"></div>';}).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('input'),function(inp){inp.oninput=function(){var i=+inp.dataset.i,f=inp.dataset.f;rankData[i][f]=f==='amount'?(Number(inp.value)||0):inp.value.trim();};});
+  }
+  $('rankAdd').onclick=function(){rankData.push({id:'',amount:0});renderRank();};
+  async function loadRank(){try{var d=await api('/api/admin/leaderboard');rankData=(d.all||[]).map(function(x){return {id:x.id,amount:x.amount};});renderRank();}catch(e){}}
+  $('rankBtn').onclick=async function(){var tip=$('rankTip');tip.className='tip';tip.textContent='';var clean=rankData.filter(function(r){return String(r.id||'').trim();});if(!clean.length){tip.textContent='至少填一行';return;}this.disabled=true;try{await api('/api/admin/leaderboard',{method:'POST',body:JSON.stringify({leaderboard:clean})});tip.className='tip ok';tip.textContent='已保存';await loadRank();}catch(e){tip.textContent=e.message;}finally{this.disabled=false;}};
+  async function loadSignal(){try{var d=await api('/api/admin/signal');$('signalText').value=d.signal||'';}catch(e){}}
+  $('signalBtn').onclick=async function(){var tip=$('signalTip');tip.className='tip';tip.textContent='';this.disabled=true;try{await api('/api/admin/signal',{method:'POST',body:JSON.stringify({signal:$('signalText').value})});tip.className='tip ok';tip.textContent='已保存';}catch(e){tip.textContent=e.message;}finally{this.disabled=false;}};
+
+  /* ---------- 设置 ---------- */
+  $('pwBtn').onclick=async function(){var tip=$('pwTip');tip.className='tip';tip.textContent='';var a=$('newPass').value,b=$('newPass2').value;if(a.length<6){tip.textContent='新密码至少 6 位';return;}if(a!==b){tip.textContent='两次不一致';return;}this.disabled=true;try{await api('/api/admin/password',{method:'POST',body:JSON.stringify({password:a})});$('newPass').value='';$('newPass2').value='';tip.className='tip ok';tip.textContent='管理密码已更新';}catch(e){tip.textContent=e.message;}finally{this.disabled=false;}};
+  async function loadAudit(){
+    try{var d=await api('/api/admin/audit');var list=d.audit||[];
+      $('auditList').innerHTML=list.length?list.slice(0,80).map(function(a){return '<div class="item"><div class="item-main"><div class="item-k">'+esc(a.action)+'</div><div class="item-s">'+esc(a.detail||'')+' · '+dt(a.createdAt)+'</div></div></div>';}).join(''):'<div class="empty">暂无操作记录</div>';
+    }catch(e){}
+  }
+  function renderSysInfo(){
+    $('sysInfo').innerHTML='<div class="item"><div class="item-main"><div class="item-k">访问地址</div></div><div class="item-v" style="font-size:11.5px;font-weight:500">'+esc(location.origin)+'</div></div>'+'<div class="item"><div class="item-main"><div class="item-k">控制台版本</div></div><div class="item-v" style="font-size:11.5px;font-weight:500">v3 · 控制台</div></div>'+'<div class="item"><div class="item-main"><div class="item-k">当前时间</div></div><div class="item-v" style="font-size:11.5px;font-weight:500">'+dt(new Date())+'</div></div>';
+  }
+
+  /* ---------- 启动 ---------- */
+  if(tok()) setLogged(true); else setLogged(false);
+})();
+</script>
+</body>
+</html>
