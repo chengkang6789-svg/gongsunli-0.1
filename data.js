@@ -62,35 +62,40 @@ window.APP_DATA = {
       "side": "long",
       "open": 98420.5,
       "close": 98905.0,
-      "pnl": 18.6
+      "pnl": 18.6,
+      "size": "0.15 BTC"
     },
     {
       "time": "09:50",
       "side": "short",
       "open": 98760.0,
       "close": 98610.5,
-      "pnl": 12.2
+      "pnl": 12.2,
+      "size": "0.20 BTC"
     },
     {
       "time": "09:45",
       "side": "long",
       "open": 98210.0,
       "close": 98050.5,
-      "pnl": -26.4
+      "pnl": -26.4,
+      "size": "0.25 BTC"
     },
     {
       "time": "09:40",
       "side": "short",
       "open": 98910.0,
       "close": 98705.5,
-      "pnl": 9.7
+      "pnl": 9.7,
+      "size": "0.18 BTC"
     },
     {
       "time": "09:35",
       "side": "long",
       "open": 98105.0,
       "close": 98320.5,
-      "pnl": 14.1
+      "pnl": 14.1,
+      "size": "0.12 BTC"
     }
   ],
   "leaderboard": [

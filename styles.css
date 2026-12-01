@@ -117,45 +117,41 @@ body{
 }
 .blotter-list{list-style:none;margin:0;padding:0 0 2px}
 
-/* 单行密排：时间 · 方向 · 开仓→平仓 · 收益率；四列同基线，行高 30 */
-.blotter-row{
-  display:grid;
-  grid-template-columns:33px 27px minmax(0,1fr) auto;
-  column-gap:8px;align-items:center;
-  height:30px;padding:0 16px;
+/* 单条平仓详情：标签靠左、数值靠右，行间一道发丝线 */
+.pos-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:14px;padding:0 16px;
+  height:38px;
   border-top:1px solid #F5F3EC;
 }
-.blotter-row:first-child{border-top:1px solid transparent}
-.b-time{
-  font-size:10.5px;font-weight:500;color:#ADA795;
-  font-variant-numeric:tabular-nums;letter-spacing:.2px;
+.pos-row:first-child{border-top:0}
+.pos-k{
+  font-size:11.5px;font-weight:500;letter-spacing:.2px;
+  color:#A8A294;white-space:nowrap;
 }
-.b-dir{font-size:10.5px;font-weight:700;line-height:1;letter-spacing:.3px;white-space:nowrap}
-.b-dir.long{color:#1E9E5A}
-.b-dir.short{color:#E0483E}
-
-/* 两个价格同为浅墨：整行只让收益率发亮 */
-.b-px{
-  justify-self:end;margin-right:6px;
-  display:grid;grid-template-columns:auto 13px auto;
-  align-items:baseline;line-height:1;
-  font-size:12px;font-weight:500;letter-spacing:-.15px;
-  color:#A8A294;
+.pos-v{
+  font-size:13px;font-weight:600;letter-spacing:-.2px;
+  color:#17140F;text-align:right;white-space:nowrap;
   font-variant-numeric:tabular-nums;
 }
-.b-px b{font-weight:500;white-space:nowrap}
-.b-px i{
-  font-style:normal;font-size:9px;font-weight:400;
-  text-align:center;color:#D2CDBE;
+.pos-arrow{
+  font-style:normal;font-weight:400;font-size:11px;
+  color:#CFCABB;margin:0 6px;
 }
-.b-res{
-  display:flex;align-items:center;justify-content:flex-end;gap:4px;
-  font-size:13px;font-weight:700;letter-spacing:-.35px;
-  font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1;
+.pos-v.up{color:#1E9E5A}
+.pos-v.down{color:#E0483E}
+.pos-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:2.5px 8px;border-radius:7px;
+  background:#F5F3EA;border:1px solid #EDEADF;
+  font-size:11px;font-weight:600;letter-spacing:.3px;color:#6E6752;
 }
-.b-res svg{display:block;width:12px;height:12px;flex:0 0 12px}
-.b-res.up{color:#1E9E5A}
-.b-res.down{color:#E0483E}
+.pos-badge::before{
+  content:"";width:5px;height:5px;border-radius:50%;
+  background:#9E9784;
+}
+/* 收益率是唯一的重点：单独放大 */
+.pos-v.pnl{font-size:16px;font-weight:700;letter-spacing:-.5px}
 
 /* ===== 行情 ===== */
 .quote-card{

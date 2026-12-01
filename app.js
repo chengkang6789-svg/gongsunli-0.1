@@ -434,15 +434,22 @@
     },
     trades(list){
       const ul=$('tradeLog'); if(!ul) return;
-      ul.innerHTML=(list||[]).map(t=>{
-        const up=Number(t.pnl)>=0;
-        return '<li class="blotter-row">'
-          +'<span class="b-time">'+esc(t.time)+'</span>'
-          +'<span class="b-dir '+(t.side==='long'?'long':'short')+'">'+(t.side==='long'?'开多':'开空')+'</span>'
-          +'<span class="b-px"><b>'+Number(t.open).toFixed(1)+'</b><i>→</i><b>'+Number(t.close).toFixed(1)+'</b></span>'
-          +'<span class="b-res '+(up?'up':'down')+'">'+(up?ICON_UP:ICON_DOWN)+signed(t.pnl,1)+'%</span>'
-          +'</li>';
-      }).join('');
+      const t=(list||[])[0]; if(!t){ ul.innerHTML=''; return; }
+      const up=Number(t.pnl)>=0;
+      ul.innerHTML =
+        '<li class="pos-row"><span class="pos-k">下单时间</span>'
+          +'<span class="pos-v">'+esc(t.time)+'</span></li>'
+        +'<li class="pos-row"><span class="pos-k">状态</span>'
+          +'<span class="pos-v"><span class="pos-badge">已平仓</span></span></li>'
+        +'<li class="pos-row"><span class="pos-k">价格区间</span>'
+          +'<span class="pos-v">'+Number(t.open).toFixed(1)
+            +'<i class="pos-arrow">→</i>'+Number(t.close).toFixed(1)+'</span></li>'
+        +'<li class="pos-row"><span class="pos-k">方向</span>'
+          +'<span class="pos-v '+(t.side==='long'?'up':'down')+'">'+(t.side==='long'?'开多':'开空')+'</span></li>'
+        +'<li class="pos-row"><span class="pos-k">收益率</span>'
+          +'<span class="pos-v pnl '+(up?'up':'down')+'">'+signed(t.pnl,1)+'%</span></li>'
+        +'<li class="pos-row"><span class="pos-k">仓位</span>'
+          +'<span class="pos-v">'+esc(t.size||'—')+'</span></li>';
     },
     leaderboard(list){
       const pod=$('rkPodium'), board=$('rkBoard');
