@@ -93,65 +93,98 @@ body{
 }
 .blotter-head{
   display:flex;align-items:center;
-  height:32px;padding:0 16px;
+  height:38px;padding:0 16px;
   background:#FFFFFF;
-  border-bottom:1px solid #F1EFE7;
-}
-.blotter-title{
-  position:relative;
-  padding-left:8px;
-  font-size:11.5px;font-weight:700;letter-spacing:.55px;
-  color:#17140F;white-space:nowrap;
+  border-bottom:1px solid #F2F0E8;
 }
 /* 黄色小竖条：全卡唯一点缀 */
+.blotter-title{
+  position:relative;padding-left:9px;
+  font-size:12px;font-weight:700;letter-spacing:.45px;
+  color:#17140F;white-space:nowrap;
+}
 .blotter-title::before{
   content:"";position:absolute;left:0;top:50%;
-  width:2.5px;height:10px;margin-top:-5px;
+  width:2.5px;height:11px;margin-top:-5.5px;
   border-radius:2px;background:var(--bun);
+}
+/* 已平仓：绿色小胶囊，说明这张卡的状态 */
+.blotter-status{
+  display:inline-flex;align-items:center;gap:4px;
+  height:19px;padding:0 7px;margin-left:8px;
+  border-radius:6px;
+  background:#F2F7F1;border:1px solid #DDEBD8;
+  font-size:10px;font-weight:600;letter-spacing:.2px;
+  color:#1E9E5A;white-space:nowrap;
+}
+.blotter-status::before{
+  content:"";width:4.5px;height:4.5px;border-radius:50%;background:#1E9E5A;
 }
 .pair{
   margin-left:auto;
-  font-size:9.5px;font-weight:600;letter-spacing:.4px;
-  color:#8C8674;white-space:nowrap;
-  font-variant-numeric:tabular-nums;
-}
-.blotter-list{list-style:none;margin:0;padding:0 0 2px}
-
-/* 单条平仓详情：标签靠左、数值靠右，行间一道发丝线 */
-.pos-row{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:14px;padding:0 16px;
-  height:38px;
-  border-top:1px solid #F5F3EC;
-}
-.pos-row:first-child{border-top:0}
-.pos-k{
-  font-size:11.5px;font-weight:500;letter-spacing:.2px;
+  font-size:9.5px;font-weight:600;letter-spacing:.45px;
   color:#A8A294;white-space:nowrap;
-}
-.pos-v{
-  font-size:13px;font-weight:600;letter-spacing:-.2px;
-  color:#17140F;text-align:right;white-space:nowrap;
   font-variant-numeric:tabular-nums;
 }
-.pos-arrow{
-  font-style:normal;font-weight:400;font-size:11px;
-  color:#CFCABB;margin:0 6px;
+.blotter-list{list-style:none;margin:0;padding:0 0 1px}
+
+/* 单笔平仓记录：左侧一条时间轨 + 圆点，右侧三层信息 */
+.pos-item{
+  display:flex;gap:11px;
+  padding:13px 16px 14px;
 }
-.pos-v.up{color:#1E9E5A}
-.pos-v.down{color:#E0483E}
-.pos-badge{
-  display:inline-flex;align-items:center;gap:5px;
-  padding:2.5px 8px;border-radius:7px;
-  background:#F5F3EA;border:1px solid #EDEADF;
-  font-size:11px;font-weight:600;letter-spacing:.3px;color:#6E6752;
+.pos-rail{
+  position:relative;flex:0 0 7px;
+  display:flex;justify-content:center;
+  padding-top:8px;
 }
-.pos-badge::before{
-  content:"";width:5px;height:5px;border-radius:50%;
-  background:#9E9784;
+/* 轨线向下渐隐，不是一条死板的直线 */
+.pos-rail::after{
+  content:"";position:absolute;left:50%;margin-left:-.5px;
+  top:15px;bottom:2px;width:1px;
+  background:linear-gradient(180deg,#E3E0D4 0%,rgba(227,224,212,0) 100%);
 }
-/* 收益率是唯一的重点：单独放大 */
-.pos-v.pnl{font-size:16px;font-weight:700;letter-spacing:-.5px}
+.pos-rail i{
+  position:relative;z-index:1;
+  width:7px;height:7px;border-radius:50%;
+  background:#1E9E5A;
+  box-shadow:0 0 0 3.5px rgba(30,158,90,.09),inset 0 -1px 1px rgba(0,0,0,.14);
+}
+.pos-rail i.down{background:#E0483E;box-shadow:0 0 0 3.5px rgba(224,72,62,.09),inset 0 -1px 1px rgba(0,0,0,.14)}
+.pos-body{flex:1;min-width:0}
+
+.pos-main{display:flex;align-items:baseline;gap:8px}
+.pos-dir{font-size:13px;font-weight:700;letter-spacing:.45px;white-space:nowrap}
+.pos-dir.long{color:#1E9E5A}
+.pos-dir.short{color:#E0483E}
+.pos-pnl{
+  margin-left:auto;
+  font-size:19px;font-weight:700;letter-spacing:-.8px;
+  font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1;
+}
+.pos-pnl.up{color:#1E9E5A}
+.pos-pnl.down{color:#E0483E}
+
+/* 价格区间：进场 → 出场 */
+.pos-range{
+  display:flex;align-items:baseline;gap:7px;
+  margin-top:7px;
+  font-size:12.5px;letter-spacing:-.2px;
+  font-variant-numeric:tabular-nums;
+}
+.pos-range b{font-weight:600;color:#17140F;white-space:nowrap}
+.pos-range i{
+  font-style:normal;font-weight:400;
+  font-size:10px;color:#CFCABB;
+}
+
+.pos-meta{
+  margin-top:5px;
+  font-size:11px;font-weight:500;letter-spacing:.2px;
+  color:#A8A294;
+  font-variant-numeric:tabular-nums;
+}
+.pos-meta em{font-style:normal;color:#D8D3C6;margin:0 6px}
 
 /* ===== 行情 ===== */
 .quote-card{

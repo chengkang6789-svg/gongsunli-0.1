@@ -436,20 +436,21 @@
       const ul=$('tradeLog'); if(!ul) return;
       const t=(list||[])[0]; if(!t){ ul.innerHTML=''; return; }
       const up=Number(t.pnl)>=0;
+      const long=t.side==='long';
       ul.innerHTML =
-        '<li class="pos-row"><span class="pos-k">下单时间</span>'
-          +'<span class="pos-v">'+esc(t.time)+'</span></li>'
-        +'<li class="pos-row"><span class="pos-k">状态</span>'
-          +'<span class="pos-v"><span class="pos-badge">已平仓</span></span></li>'
-        +'<li class="pos-row"><span class="pos-k">价格区间</span>'
-          +'<span class="pos-v">'+Number(t.open).toFixed(1)
-            +'<i class="pos-arrow">→</i>'+Number(t.close).toFixed(1)+'</span></li>'
-        +'<li class="pos-row"><span class="pos-k">方向</span>'
-          +'<span class="pos-v '+(t.side==='long'?'up':'down')+'">'+(t.side==='long'?'开多':'开空')+'</span></li>'
-        +'<li class="pos-row"><span class="pos-k">收益率</span>'
-          +'<span class="pos-v pnl '+(up?'up':'down')+'">'+signed(t.pnl,1)+'%</span></li>'
-        +'<li class="pos-row"><span class="pos-k">仓位</span>'
-          +'<span class="pos-v">'+esc(t.size||'—')+'</span></li>';
+        '<li class="pos-item">'
+        +'<span class="pos-rail"><i class="'+(long?'up':'down')+'"></i></span>'
+        +'<div class="pos-body">'
+          +'<div class="pos-main">'
+            +'<span class="pos-dir '+(long?'long':'short')+'">'+(long?'开多':'开空')+'</span>'
+            +'<span class="pos-pnl '+(up?'up':'down')+'">'+signed(t.pnl,1)+'%</span>'
+          +'</div>'
+          +'<div class="pos-range">'
+            +'<b>'+Number(t.open).toFixed(1)+'</b><i>→</i><b>'+Number(t.close).toFixed(1)+'</b>'
+          +'</div>'
+          +'<div class="pos-meta">'+esc(t.time)+'<em>·</em>'+esc(t.size||'—')+'</div>'
+        +'</div>'
+        +'</li>';
     },
     leaderboard(list){
       const pod=$('rkPodium'), board=$('rkBoard');
