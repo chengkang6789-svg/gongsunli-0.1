@@ -3,17 +3,6 @@
 @font-face{font-family:M;src:url("fonts/Montserrat-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
 @font-face{font-family:M;src:url("fonts/Montserrat-SemiBold.ttf") format("truetype");font-weight:600;font-display:swap}
 @font-face{font-family:M;src:url("fonts/Montserrat-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
-/* 中文：思源黑体 Noto Sans SC（子集：常规覆盖常用 3905 字，粗体覆盖页面用字） */
-@font-face{
-  font-family:CN;
-  src:url("fonts/cn-400.woff") format("woff");
-  font-weight:400;font-style:normal;font-display:swap;
-}
-@font-face{
-  font-family:CN;
-  src:url("fonts/cn-700.woff") format("woff");
-  font-weight:700;font-style:normal;font-display:swap;
-}
 
 :root{
   --bun:#F6E051;          /* 官网按钮黄 */
@@ -35,7 +24,7 @@ body{
   overscroll-behavior:none;
   -webkit-user-select:none;user-select:none;
   color:var(--ink);
-  font-family:M,CN,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;
+  font-family:M,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;
   -webkit-font-smoothing:antialiased;
   min-height:100dvh;
   overflow-x:hidden;
@@ -102,27 +91,21 @@ body{
     inset 0 -1px 0 #F1EFE7,
     0 1px 3px rgba(88,76,42,.05);
 }
-/* 交易记录标题栏：深咖压深一条，右边交易对用品牌黄点一下，像终端的分区条 */
 .blotter-head{
   display:flex;align-items:center;gap:9px;
-  padding:7px 16px 7px;
-  background:
-    radial-gradient(120% 220% at 0% -60%, rgba(246,224,81,.16) 0%, rgba(246,224,81,0) 58%),
-    linear-gradient(180deg,#2C2517 0%,#1E190F 100%);
-  border-bottom:1px solid rgba(0,0,0,.42);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.13),
-    inset 0 -1px 0 rgba(0,0,0,.38);
+  padding:5px 16px;
+  background:#FDF8E4;
+  border-bottom:1px solid #F1EAD2;
 }
 .blotter-title{
-  font-size:12px;font-weight:700;letter-spacing:1.1px;
-  color:#F1EAD8;white-space:nowrap;
-  text-shadow:0 1px 0 rgba(0,0,0,.55);
+  margin-left:8px;
+  font-size:12.5px;font-weight:700;letter-spacing:.7px;
+  color:var(--ink-2);white-space:nowrap;
 }
 .pair{
-  margin-left:auto;
-  font-size:11px;font-weight:600;letter-spacing:.5px;
-  color:rgba(246,224,81,.68);white-space:nowrap;
+  margin-left:auto;margin-right:-1px;
+  font-size:11.5px;font-weight:600;letter-spacing:.3px;
+  color:#6E6752;white-space:nowrap;
 }
 .blotter-list{list-style:none;margin:0;padding:0 0 5px}
 .blotter-row{
