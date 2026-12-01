@@ -439,7 +439,7 @@
         return '<li class="blotter-row">'
           +'<span class="b-time">'+esc(t.time)+'</span>'
           +'<span class="b-dir '+(t.side==='long'?'long':'short')+'">'+(t.side==='long'?'开多':'开空')+'</span>'
-          +'<span class="b-px">'+Number(t.open).toFixed(1)+'<i>→</i>'+Number(t.close).toFixed(1)+'</span>'
+          +'<span class="b-px"><b>'+Number(t.open).toFixed(1)+'</b><i>→</i><b>'+Number(t.close).toFixed(1)+'</b></span>'
           +'<span class="b-res '+(up?'up':'down')+'">'+(up?ICON_UP:ICON_DOWN)+signed(t.pnl,1)+'%</span>'
           +'</li>';
       }).join('');
